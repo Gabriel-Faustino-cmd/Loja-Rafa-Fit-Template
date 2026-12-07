@@ -1,529 +1,721 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin – RA Modas</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="./admin.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b1d6b" />
+  <title>Painel Unificado — Protótipo</title>
+  <link rel="icon" href="./assets/favicon-logo.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primaria: #6b1d6b;
+      --on-primaria: #ffffff;
+      --secundaria: #18a0b8;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --surface: #f5f3f5;
+      --texto: #1c1917;
+      --suave: #78716c;
+      --borda: #eae7e4;
+      --ok: #15803d;
+      --erro: #b42318;
+      --aviso: #b45309;
+      --raio: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--texto);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    /* Login comentado para uso no protótipo; descomentar na finalização */
+    /*
+    #login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+    */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      padding: 0 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-esq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-menu {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      background: var(--card);
+      color: var(--texto);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .btn-menu:hover {
+      border-color: var(--primaria);
+      color: var(--primaria);
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--primaria);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .marca img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+
+    .btn-primario {
+      background: var(--primaria);
+      color: var(--on-primaria);
+    }
+
+    .btn-primario:hover {
+      background: color-mix(in srgb, var(--primaria) 88%, #000);
+    }
+
+    .btn-sec {
+      background: var(--card);
+      color: var(--texto);
+      border: 1px solid var(--borda);
+    }
+
+    .btn-sec:hover,
+    .btn-sec.ativo {
+      border-color: var(--primaria);
+      color: var(--primaria);
+      background: color-mix(in srgb, var(--primaria) 7%, #fff);
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--borda);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grupo-menu {
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .grupo-menu summary {
+      list-style: none;
+      padding: 10px 12px;
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--suave);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .grupo-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .grupo-lista {
+      padding: 4px 8px 8px;
+      display: grid;
+      gap: 3px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--suave);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: var(--card);
+      color: var(--texto);
+    }
+
+    .nav-btn.ativo {
+      background: color-mix(in srgb, var(--primaria) 10%, #fff);
+      color: var(--primaria);
+      font-weight: 600;
+    }
+
+    .main {
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .cab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cab h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .cab p {
+      font-size: .86rem;
+      color: var(--suave);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 18px;
+    }
+
+    .kpi span {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--suave);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .painel {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .sub-filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .form-fluxo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-fluxo input,
+    .form-fluxo select {
+      padding: 9px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--texto);
+    }
+
+    .tabela-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--borda);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface);
+      font-size: .73rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--suave);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .entrada {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .saida {
+      color: var(--erro);
+      font-weight: 600;
+    }
+
+    .backdrop {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        bottom: 0;
+        width: min(280px, 84vw);
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+        overflow-y: auto;
+      }
+
+      body.menu-aberto .sidebar {
+        transform: translateX(0);
+      }
+
+      body.menu-aberto .backdrop {
+        display: block;
+        position: fixed;
+        inset: 60px 0 0 0;
+        background: rgba(28, 25, 23, .35);
+        z-index: 35;
+      }
+
+      .main {
+        padding: 18px 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
-  <!-- TELA DE LOGIN 
-<div id="login-screen">
-  <div style="text-align:center">
-    <img src="./assets/ra-sistema-logo.jpeg" alt="RA Sistemas" style="width:150px;max-width:70vw;margin-bottom:14px;border-radius:8px;display:inline-block">
-    <h1>RA Modas Admin</h1>
-    <p style="margin-top:6px">Acesso restrito</p>
-  </div>
-  <div class="login-box">
-    <div class="form-group">
-      <label>E-mail</label>
-      <input type="email" id="email-input" placeholder="seuemail@exemplo.com" autofocus>
-    </div>
-    <div class="form-group">
-      <label>Senha de acesso</label>
-      <input type="password" id="senha-input" placeholder="••••••••">
-    </div>
-    <span id="login-error">E-mail ou senha inválidos.</span>
-    <button class="btn btn-primary" onclick="fazerLogin()">
-      <i class="fa-solid fa-right-to-bracket"></i> Entrar
-    </button>
-  </div>
-</div>
--->
+  <!-- Bloco de login mantido comentado para apresentação do protótipo -->
+  <!--
+  <section id="login-screen">
+    <form id="login-form">
+      <img src="./assets/favicon-logo.png" alt="Logo" width="48" height="48">
+      <h2>Acesso Restrito</h2>
+      <input type="email" id="email-input" placeholder="E-mail" required>
+      <input type="password" id="senha-input" placeholder="Senha" required>
+      <button type="submit" class="btn btn-primario">Entrar</button>
+    </form>
+  </section>
+  -->
 
   <div id="app">
-    <div class="topbar">
-      <div class="topbar-brand"><i class="fa-solid fa-bag-shopping"></i> RA Modas Admin</div>
-      <div class="topbar-right">
-        <span style="font-size:.8rem;color:var(--muted)" id="topbar-count"></span>
-        <button class="logout-btn" onclick="fazerLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>
-          Sair</button>
+    <header class="topbar">
+      <div class="topbar-esq">
+        <button type="button" class="btn-menu" id="btn-menu-sanduiche" aria-label="Abrir ou recolher menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="marca">
+          <img src="./assets/rafafit-logo.png" alt="Logo principal" onerror="this.style.display='none'">
+          <span>Painel Unificado (Protótipo)</span>
+        </div>
       </div>
-    </div>
-
-    <div class="app-body">
-      <div class="sidebar">
-        <button class="side-btn active" onclick="mudarTab('produtos',this)"><i class="fa-solid fa-box"></i>
-          Produtos</button>
-        <button class="side-btn" onclick="mudarTab('categorias',this)"><i class="fa-solid fa-tags"></i>
-          Categorias</button>
-        <button class="side-btn" onclick="mudarTab('cupons',this)"><i class="fa-solid fa-ticket"></i> Cupons</button>
-        <button class="side-btn" onclick="mudarTab('pdv',this)"><i class="fa-solid fa-cash-register"></i> PDV</button>
-        <button class="side-btn" onclick="mudarTab('relatorio',this)"><i class="fa-solid fa-chart-column"></i>
-          Relatório</button>
-        <button class="side-btn" onclick="mudarTab('config',this)"><i class="fa-solid fa-gear"></i>
-          Configurações</button>
+      <div class="topbar-dir">
+        <button type="button" class="btn btn-sec" id="btn-sair-proto">
+          <i class="fa-solid fa-eye"></i> Modo Protótipo
+        </button>
       </div>
+    </header>
 
-      <div class="content">
-        <div id="tab-produtos" class="tab-panel active">
-          <div class="stats-row">
-            <div class="stat-card">
-              <div class="num" id="stat-total">–</div>
-              <div class="lbl">Total de produtos</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="stat-ativos">–</div>
-              <div class="lbl">Ativos</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="stat-destaque">–</div>
-              <div class="lbl">Destaques</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="stat-cats">–</div>
-              <div class="lbl">Categorias</div>
-            </div>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <details class="grupo-menu" open>
+          <summary><span><i class="fa-solid fa-bag-shopping"></i> Loja</span><i class="fa-solid fa-chevron-down"></i>
+          </summary>
+          <div class="grupo-lista">
+            <button type="button" class="nav-btn ativo" data-tab="loja-dashboard"><i class="fa-solid fa-chart-line"></i>
+              Dashboard Loja</button>
+            <button type="button" class="nav-btn" data-tab="loja-pdv"><i class="fa-solid fa-cash-register"></i> PDV /
+              Vendas</button>
+            <button type="button" class="nav-btn" data-tab="loja-produtos"><i class="fa-solid fa-box"></i> Produtos
+              &amp; Estoque</button>
+            <button type="button" class="nav-btn" data-tab="loja-pedidos"><i class="fa-solid fa-receipt"></i> Pedidos
+              &amp; Cupons</button>
           </div>
-          <div class="toolbar">
-            <input type="text" id="busca-input" placeholder="🔍 Buscar produto..." oninput="filtrar()">
-            <select id="filtro-cat" onchange="filtrar()">
-              <option value="">Todas categorias</option>
-            </select>
-            <select id="filtro-status" onchange="filtrar()">
-              <option value="">Todos status</option>
-              <option value="ativo">Ativos</option>
-              <option value="inativo">Inativos</option>
-              <option value="destaque">Destaques</option>
-            </select>
-            <button class="btn btn-primary" onclick="abrirModalCriar()"><i class="fa-solid fa-plus"></i> Novo
-              Produto</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Imagem</th>
-                  <th>ID</th>
-                  <th>Nome</th>
-                  <th>Categoria</th>
-                  <th>Preço</th>
-                  <th>Status</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="tabela-corpo">
-                <tr>
-                  <td colspan="7">
-                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        </details>
 
-        <div id="tab-categorias" class="tab-panel">
-          <div class="toolbar">
-            <button class="btn btn-primary" onclick="abrirModalCategoria()"><i class="fa-solid fa-plus"></i> Nova
-              Categoria</button>
+        <details class="grupo-menu" open>
+          <summary><span><i class="fa-solid fa-scale-balanced"></i> Advocacia</span><i
+              class="fa-solid fa-chevron-down"></i></summary>
+          <div class="grupo-lista">
+            <button type="button" class="nav-btn" data-tab="jur-agendamentos"><i class="fa-solid fa-calendar-days"></i>
+              Agendamentos</button>
+            <button type="button" class="nav-btn" data-tab="jur-artigos"><i class="fa-solid fa-feather-pointed"></i>
+              Artigos e Conteúdo</button>
+            <button type="button" class="nav-btn" data-tab="jur-config"><i class="fa-solid fa-sliders"></i> Parâmetros
+              do Escritório</button>
           </div>
-          <div class="cat-grid" id="cat-grid">
-            <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
-          </div>
-        </div>
+        </details>
 
-        <div id="tab-cupons" class="tab-panel">
-          <div class="toolbar">
-            <button class="btn btn-primary" onclick="abrirModalCupom()"><i class="fa-solid fa-plus"></i> Novo
-              Cupom</button>
+        <details class="grupo-menu" open>
+          <summary><span><i class="fa-solid fa-wallet"></i> Financeiro</span><i class="fa-solid fa-chevron-down"></i>
+          </summary>
+          <div class="grupo-lista">
+            <button type="button" class="nav-btn" data-tab="fluxo-caixa"><i class="fa-solid fa-money-bill-transfer"></i>
+              Fluxo de Caixa (PF / PJ)</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Código</th>
-                  <th>Tipo</th>
-                  <th>Valor</th>
-                  <th>Pedido mínimo</th>
-                  <th>Validade</th>
-                  <th>Status</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="cupons-tabela-corpo">
-                <tr>
-                  <td colspan="7">
-                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        </details>
+      </aside>
 
-        <div id="tab-pdv" class="tab-panel">
-          <div class="stats-row">
-            <div class="stat-card">
-              <div class="num" id="pdv-stat-qtd">–</div>
-              <div class="lbl">Vendas hoje</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="pdv-stat-total">–</div>
-              <div class="lbl">Total vendido hoje</div>
-            </div>
-          </div>
-          <div class="pdv-layout">
-            <div class="pdv-products">
-              <input type="text" id="pdv-busca" placeholder="🔍 Buscar produto" oninput="renderPdvGrid()">
-              <div class="pdv-grid" id="pdv-grid"></div>
-            </div>
-            <div class="pdv-cart">
-              <h3><i class="fa-solid fa-cart-shopping"></i> Venda atual</h3>
-              <div id="pdv-cart-items">
-                <div class="pdv-cart-empty">Carrinho vazio. Clique em um produto para adicionar.</div>
-              </div>
-              <div class="pdv-cupom-row">
-                <input type="text" id="pdv-cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
-                <button class="btn btn-ghost btn-sm" onclick="pdvAplicarCupom()">Aplicar</button>
-              </div>
-              <div class="form-group">
-                <label>Desconto manual (R$)</label>
-                <input type="number" id="pdv-desconto-manual" min="0" step="0.01" placeholder="0.00"
-                  oninput="renderPdvCart()">
-              </div>
-              <div class="form-group">
-                <label>Forma de pagamento</label>
-                <select id="pdv-pagamento">
-                  <option value="dinheiro">Dinheiro</option>
-                  <option value="pix">Pix</option>
-                  <option value="debito">Cartão de débito</option>
-                  <option value="credito">Cartão de crédito</option>
-                </select>
-              </div>
-              <label class="toggle-row"><input type="checkbox" id="pdv-pagamento-dividir"
-                  onchange="pdvTogglePagamentoDividido()"> Dividir em 2 formas de pagamento</label>
-              <div id="pdv-pagamento2-area" style="display:none;flex-direction:column;gap:12px">
-                <div class="form-group">
-                  <label>2ª forma de pagamento</label>
-                  <select id="pdv-pagamento2">
-                    <option value="dinheiro">Dinheiro</option>
-                    <option value="pix">Pix</option>
-                    <option value="debito">Cartão de débito</option>
-                    <option value="credito" selected>Cartão de crédito</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Valor pago na 2ª forma (R$)</label>
-                  <input type="number" id="pdv-valor-pagamento2" min="0" step="0.01" placeholder="0.00"
-                    oninput="renderPdvCart()">
-                </div>
-              </div>
-              <div class="form-group">
-                <label>Cliente (opcional)</label>
-                <input type="text" id="pdv-cliente" placeholder="Nome do cliente">
-              </div>
-              <div class="pdv-totals-row"><span>Subtotal</span><span id="pdv-subtotal">R$ 0,00</span></div>
-              <div class="pdv-totals-row"><span>Desconto</span><span id="pdv-desconto-total">R$ 0,00</span></div>
-              <div class="pdv-totals-row total"><span>Total</span><span id="pdv-total">R$ 0,00</span></div>
-              <div id="pdv-split-resumo" style="display:none;flex-direction:column;gap:4px"></div>
-              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="pdvFinalizarVenda()"><i
-                  class="fa-solid fa-check"></i> Finalizar Venda</button>
-              <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="pdvLimparCarrinho()"><i
-                  class="fa-solid fa-eraser"></i> Limpar carrinho</button>
+      <div class="backdrop" id="backdrop"></div>
+
+      <main class="main">
+        <!-- LOJA: DASHBOARD -->
+        <section id="tab-loja-dashboard" class="tab-view">
+          <div class="cab">
+            <div>
+              <h1>Dashboard da Loja</h1>
+              <p>Visão geral de vendas, pedidos e catálogo da operação de moda fitness.</p>
             </div>
           </div>
-          <div class="pdv-history">
-            <h3><i class="fa-solid fa-clock-rotate-left"></i> Vendas de hoje</h3>
-            <div class="table-wrap">
+          <div class="kpis">
+            <div class="kpi"><span>Faturamento (Mês)</span><strong>R$ 14.820,00</strong></div>
+            <div class="kpi"><span>Pedidos Ativos</span><strong>18</strong></div>
+            <div class="kpi"><span>Produtos Ativos</span><strong>42</strong></div>
+            <div class="kpi"><span>Ticket Médio</span><strong>R$ 247,00</strong></div>
+          </div>
+          <div class="painel">
+            <p>Módulo da loja estruturado para receber os dados e regras do sistema de vendas.</p>
+          </div>
+        </section>
+
+        <!-- LOJA: PDV -->
+        <section id="tab-loja-pdv" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>PDV — Ponto de Venda</h1>
+              <p>Registro rápido de vendas presenciais e integração com o caixa.</p>
+            </div>
+          </div>
+          <div class="painel">
+            <p>Área reservada para seleção de peças, variações e formas de pagamento no protótipo.</p>
+          </div>
+        </section>
+
+        <!-- LOJA: PRODUTOS -->
+        <section id="tab-loja-produtos" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Produtos &amp; Estoque</h1>
+              <p>Catálogo de peças, variações (tamanho/cor) e controle de saldo.</p>
+            </div>
+          </div>
+          <div class="painel">
+            <p>Área reservada para gestão de produtos, categorias e estoque da loja.</p>
+          </div>
+        </section>
+
+        <!-- LOJA: PEDIDOS -->
+        <section id="tab-loja-pedidos" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Pedidos &amp; Cupons</h1>
+              <p>Acompanhamento de pedidos da loja e promoções ativas.</p>
+            </div>
+          </div>
+          <div class="painel">
+            <p>Área reservada para status de pedidos, entregas/retiradas e cupons.</p>
+          </div>
+        </section>
+
+        <!-- ADVOCACIA: AGENDAMENTOS -->
+        <section id="tab-jur-agendamentos" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Agendamentos Jurídicos</h1>
+              <p>Consultas, triagens e bloqueios de agenda do escritório.</p>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span>Atendimentos Hoje</span><strong>3</strong></div>
+            <div class="kpi"><span>Pendentes de Triagem</span><strong>5</strong></div>
+            <div class="kpi"><span>Confirmados</span><strong>9</strong></div>
+          </div>
+          <div class="painel">
+            <p>Os dados e regras específicas do escritório serão preenchidos na etapa final do projeto.</p>
+          </div>
+        </section>
+
+        <!-- ADVOCACIA: ARTIGOS -->
+        <section id="tab-jur-artigos" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Artigos e Publicações</h1>
+              <p>Conteúdos informativos e rascunhos do portal jurídico.</p>
+            </div>
+          </div>
+          <div class="painel">
+            <p>Área reservada para gerenciamento de artigos e publicações do escritório.</p>
+          </div>
+        </section>
+
+        <!-- ADVOCACIA: CONFIGURAÇÕES -->
+        <section id="tab-jur-config" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Parâmetros do Escritório</h1>
+              <p>Dados institucionais e serviços a serem adicionados na finalização.</p>
+            </div>
+          </div>
+          <div class="painel">
+            <p>Campos do escritório reservados para inserção posterior sem alterar o restante do protótipo.</p>
+          </div>
+        </section>
+
+        <!-- FLUXO DE CAIXA (PF E PJ: RAFAFIT / ESCRITÓRIO DE ADVOCACIA) -->
+        <section id="tab-fluxo-caixa" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Fluxo de Caixa</h1>
+              <p>Controle separado por Pessoa Física (PF) e Pessoa Jurídica (RafaFit e Escritório de Advocacia).</p>
+            </div>
+          </div>
+
+          <div class="sub-filtros" id="filtros-fluxo">
+            <button type="button" class="btn btn-sec ativo" data-perfil="todos">Todos</button>
+            <button type="button" class="btn btn-sec" data-perfil="PF">PF (Pessoa Física)</button>
+            <button type="button" class="btn btn-sec" data-perfil="PJ - RafaFit">PJ — RafaFit</button>
+            <button type="button" class="btn btn-sec" data-perfil="PJ - Escritório de Advocacia">PJ — Escritório de
+              Advocacia</button>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><span>Entradas</span><strong class="entrada" id="fc-entradas">R$ 0,00</strong></div>
+            <div class="kpi"><span>Saídas</span><strong class="saida" id="fc-saidas">R$ 0,00</strong></div>
+            <div class="kpi"><span>Saldo Líquido</span><strong id="fc-saldo">R$ 0,00</strong></div>
+          </div>
+
+          <div class="painel">
+            <form class="form-fluxo" id="form-fluxo">
+              <select id="fc-perfil" aria-label="Perfil do lançamento">
+                <option value="PF">PF (Pessoa Física)</option>
+                <option value="PJ - RafaFit">PJ — RafaFit</option>
+                <option value="PJ - Escritório de Advocacia">PJ — Escritório de Advocacia</option>
+              </select>
+              <select id="fc-tipo" aria-label="Tipo de movimento">
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+              </select>
+              <input type="text" id="fc-descricao" placeholder="Descrição (ex.: Venda conjunto / Honorário)" required />
+              <input type="number" id="fc-valor" step="0.01" min="0.01" placeholder="Valor (R$)" required />
+              <button type="submit" class="btn btn-primario"><i class="fa-solid fa-plus"></i> Lançar</button>
+            </form>
+
+            <div class="tabela-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Horário</th>
-                    <th>Cliente</th>
-                    <th>Itens</th>
-                    <th>Pagamento</th>
-                    <th>Total</th>
-                    <th>Ações</th>
+                    <th>Perfil</th>
+                    <th>Descrição</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
                   </tr>
                 </thead>
-                <tbody id="pdv-vendas-tabela">
-                  <tr>
-                    <td colspan="6">
-                      <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="tbody-fluxo"></tbody>
               </table>
             </div>
           </div>
-        </div>
-
-        <div id="tab-relatorio" class="tab-panel">
-          <div class="toolbar">
-            <input type="month" id="relatorio-mes" onchange="carregarRelatorio()">
-          </div>
-          <div class="stats-row">
-            <div class="stat-card">
-              <div class="num" id="relatorio-stat-qtd">–</div>
-              <div class="lbl">Vendas no mês</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="relatorio-stat-total">–</div>
-              <div class="lbl">Faturamento no mês</div>
-            </div>
-            <div class="stat-card">
-              <div class="num" id="relatorio-stat-ticket">–</div>
-              <div class="lbl">Ticket médio</div>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Hora</th>
-                  <th>Cliente</th>
-                  <th>Itens</th>
-                  <th>Pagamento</th>
-                  <th>Total</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="relatorio-tabela">
-                <tr>
-                  <td colspan="7">
-                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tab-config" class="tab-panel">
-          <div class="form-grid" style="max-width:640px">
-            <div class="form-group full">
-              <label>Nome da loja</label>
-              <input type="text" id="config-nome-loja" placeholder="Ex: RA Modas">
-            </div>
-            <div class="form-group full">
-              <label>WhatsApp para receber pedidos <small style="color:var(--muted)">(DDI + DDD + número, só números,
-                  ex: 5581999999999)</small></label>
-              <input type="text" id="config-whatsapp" placeholder="5581999999999">
-            </div>
-            <div class="form-group full">
-              <label>Dias disponíveis para retirada</label>
-              <div style="display:flex;gap:14px;flex-wrap:wrap">
-                <label class="toggle-row"><input type="checkbox" id="config-dia-0"> Dom</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-1"> Seg</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-2"> Ter</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-3"> Qua</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-4"> Qui</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-5"> Sex</label>
-                <label class="toggle-row"><input type="checkbox" id="config-dia-6"> Sáb</label>
-              </div>
-            </div>
-            <div class="form-group"><label>Horário inicial da retirada</label><input type="time"
-                id="config-hora-inicio"></div>
-            <div class="form-group"><label>Horário final da retirada</label><input type="time" id="config-hora-fim">
-            </div>
-            <div class="form-group"><label>Intervalo entre horários (minutos)</label><input type="number"
-                id="config-intervalo" min="15" step="15" placeholder="60"></div>
-
-            <div class="form-group full">
-              <label>Banner do topo do site</label>
-              <div class="img-tabs">
-                <button type="button" id="config-tab-banner-url" class="btn btn-primary btn-sm"
-                  onclick="alternarAbaImagemBanner('url')">
-                  <i class="fa-solid fa-link"></i> Colar URL
-                </button>
-                <button type="button" id="config-tab-banner-upload" class="btn btn-ghost btn-sm"
-                  onclick="alternarAbaImagemBanner('upload')">
-                  <i class="fa-solid fa-camera"></i> Upload / Câmera
-                </button>
-              </div>
-              <div id="config-banner-url-area">
-                <input type="text" id="config-banner-imagem" placeholder="https://... ou ./assets/banner.jpg">
-              </div>
-              <div id="config-banner-upload-area" style="display:none">
-                <input type="file" id="config-banner-imagem-file" accept="image/*" style="display:none">
-                <div class="upload-btn-area" onclick="document.getElementById('config-banner-imagem-file').click()">
-                  <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.4rem;margin-bottom:6px;display:block"></i>
-                  Clique para selecionar uma imagem<br>
-                  <span style="font-size:.78rem">ou tirar foto pela câmera do celular</span>
-                </div>
-                <div class="upload-preview" id="config-banner-upload-preview">
-                  <img id="config-banner-upload-preview-img" src="" alt="preview">
-                  <p id="config-banner-upload-filename"></p>
-                </div>
-              </div>
-              <div style="margin-top:10px">
-                <p style="font-size:.75rem;color:var(--muted);margin-bottom:6px">Banner atual:</p>
-                <img id="config-banner-preview-atual" src="" alt="banner atual"
-                  style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:none">
-              </div>
-            </div>
-
-            <div class="form-group full">
-              <label>Cores do site</label>
-              <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:4px">
-                <div class="form-group">
-                  <label style="font-size:.75rem">Cor primária <small style="color:var(--muted)">(botões e
-                      destaques)</small></label>
-                  <input type="color" id="config-cor-primaria" value="#D6336C">
-                </div>
-                <div class="form-group">
-                  <label style="font-size:.75rem">Cor secundária <small style="color:var(--muted)">(fundos
-                      escuros)</small></label>
-                  <input type="color" id="config-cor-secundaria" value="#4A154B">
-                </div>
-                <div class="form-group">
-                  <label style="font-size:.75rem">Cor de destaque <small style="color:var(--muted)">(categoria
-                      ativa)</small></label>
-                  <input type="color" id="config-cor-destaque" value="#FF8FB3">
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer" style="justify-content:flex-start;margin-top:20px">
-            <button class="btn btn-primary" onclick="salvarConfiguracoes()"><i class="fa-solid fa-floppy-disk"></i>
-              Salvar Configurações</button>
-          </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- MODAL PRODUTO -->
-  <div class="modal-overlay" id="modal-produto">
-    <div class="modal">
-      <button class="modal-close" onclick="fecharModal('modal-produto')">&times;</button>
-      <h2 id="modal-titulo"><i class="fa-solid fa-box"></i> Produto</h2>
-      <div class="form-grid">
-        <input type="hidden" id="form-id">
-        <div class="form-group full"><label>Nome do produto *</label><input type="text" id="form-nome"
-            placeholder="Ex: Blusa Crepe"></div>
-        <div class="form-group"><label>Categoria *</label><select id="form-categoria">
-            <option value="">Selecione...</option>
-          </select></div>
-        <div class="form-group"><label>Preço (R$) *</label><input type="number" id="form-preco" placeholder="0.00"
-            step="0.01" min="0"></div>
+  <script>
+    (function () {
+      const btnMenu = document.getElementById("btn-menu-sanduiche");
+      const backdrop = document.getElementById("backdrop");
+      const navBtns = document.querySelectorAll(".nav-btn[data-tab]");
+      const tabViews = document.querySelectorAll(".tab-view");
 
-        <!-- CAMPO DE IMAGEM COM UPLOAD -->
-        <div class="form-group full">
-          <label>Imagem do produto</label>
-          <div class="img-tabs">
-            <button type="button" id="tab-url" class="btn btn-primary btn-sm" onclick="alternarAbaImagem('url')">
-              <i class="fa-solid fa-link"></i> Colar URL
-            </button>
-            <button type="button" id="tab-upload" class="btn btn-ghost btn-sm" onclick="alternarAbaImagem('upload')">
-              <i class="fa-solid fa-camera"></i> Upload / Câmera
-            </button>
-          </div>
-          <div id="img-url-area">
-            <input type="text" id="form-imagem" placeholder="https://... ou ./assets/produto.jpg">
-          </div>
-          <div id="img-upload-area" style="display:none">
-            <input type="file" id="form-imagem-file" accept="image/*" style="display:none">
-            <div class="upload-btn-area" onclick="document.getElementById('form-imagem-file').click()">
-              <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.4rem;margin-bottom:6px;display:block"></i>
-              Clique para selecionar uma imagem<br>
-              <span style="font-size:.78rem">ou tirar foto pela câmera do celular</span>
-            </div>
-            <div class="upload-preview" id="upload-preview">
-              <img id="upload-preview-img" src="" alt="preview">
-              <p id="upload-filename"></p>
-            </div>
-            <div class="progress-bar" id="upload-progress-bar">
-              <div class="progress-fill" id="upload-progress-fill"></div>
-            </div>
-          </div>
-        </div>
+      btnMenu?.addEventListener("click", () => {
+        document.body.classList.toggle("menu-aberto");
+      });
 
-        <div class="form-group full"><label>Descrição</label><textarea id="form-descricao"
-            placeholder="Descrição, tamanhos disponíveis, cor..."></textarea></div>
-        <div class="form-group full" style="flex-direction:row;gap:20px;align-items:center">
-          <label class="toggle-row"><input type="checkbox" id="form-ativo" checked> Produto ativo (visível na
-            loja)</label>
-          <label class="toggle-row"><input type="checkbox" id="form-destaque"> Destaque</label>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="fecharModal('modal-produto')">Cancelar</button>
-        <button class="btn btn-primary" onclick="salvarProduto()"><i class="fa-solid fa-floppy-disk"></i>
-          Salvar</button>
-      </div>
-    </div>
-  </div>
+      backdrop?.addEventListener("click", () => {
+        document.body.classList.remove("menu-aberto");
+      });
 
-  <!-- MODAL CATEGORIA -->
-  <div class="modal-overlay" id="modal-categoria">
-    <div class="modal">
-      <button class="modal-close" onclick="fecharModal('modal-categoria')">&times;</button>
-      <h2><i class="fa-solid fa-tag"></i> Categoria</h2>
-      <div class="form-grid">
-        <input type="hidden" id="cat-id-original">
-        <div class="form-group full"><label>Nome da categoria *</label><input type="text" id="cat-nome"
-            placeholder="Ex: Blusas"></div>
-        <div class="form-group full"><label>Ícone Font Awesome <small style="color:var(--muted)">(ex:
-              fa-shirt)</small></label><input type="text" id="cat-icone" placeholder="fa-tag"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="fecharModal('modal-categoria')">Cancelar</button>
-        <button class="btn btn-primary" onclick="salvarCategoria()"><i class="fa-solid fa-floppy-disk"></i>
-          Salvar</button>
-      </div>
-    </div>
-  </div>
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alvo = "tab-" + btn.dataset.tab;
+          navBtns.forEach((b) => b.classList.toggle("ativo", b === btn));
+          tabViews.forEach((sec) => {
+            sec.hidden = sec.id !== alvo;
+          });
+          document.body.classList.remove("menu-aberto");
+        });
+      });
 
-  <!-- MODAL CUPOM -->
-  <div class="modal-overlay" id="modal-cupom">
-    <div class="modal">
-      <button class="modal-close" onclick="fecharModal('modal-cupom')">&times;</button>
-      <h2 id="cupom-modal-titulo"><i class="fa-solid fa-ticket"></i> Cupom</h2>
-      <div class="form-grid">
-        <input type="hidden" id="cupom-doc-id">
-        <div class="form-group full"><label>Código do cupom *</label><input type="text" id="cupom-codigo"
-            placeholder="Ex: DESCONTO10" style="text-transform:uppercase"></div>
-        <div class="form-group">
-          <label>Tipo de desconto *</label>
-          <select id="cupom-tipo">
-            <option value="percentual">Percentual (%)</option>
-            <option value="fixo">Valor fixo (R$)</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Valor *</label><input type="number" id="cupom-valor" placeholder="0.00"
-            step="0.01" min="0"></div>
-        <div class="form-group"><label>Pedido mínimo (R$)</label><input type="number" id="cupom-valor-minimo"
-            placeholder="0.00" step="0.01" min="0"></div>
-        <div class="form-group"><label>Validade (opcional)</label><input type="date" id="cupom-validade"></div>
-        <div class="form-group full" style="flex-direction:row;gap:20px;align-items:center">
-          <label class="toggle-row"><input type="checkbox" id="cupom-ativo" checked> Cupom ativo</label>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="fecharModal('modal-cupom')">Cancelar</button>
-        <button class="btn btn-primary" onclick="salvarCupom()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
-      </div>
-    </div>
-  </div>
+      document.getElementById("btn-sair-proto")?.addEventListener("click", () => {
+        alert("Protótipo em execução sem login. Reative a autenticação na etapa final.");
+      });
 
-  <!-- MODAL CONFIRMAR -->
-  <div class="modal-overlay" id="confirm-modal">
-    <div class="modal">
-      <button class="modal-close" onclick="fecharModal('confirm-modal')">&times;</button>
-      <h2><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> Confirmar exclusão</h2>
-      <p id="confirm-msg">Tem certeza que deseja excluir este item?</p>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="fecharModal('confirm-modal')">Cancelar</button>
-        <button class="btn btn-danger" id="confirm-ok-btn"><i class="fa-solid fa-trash"></i> Excluir</button>
-      </div>
-    </div>
-  </div>
+      // Dados iniciais de exemplo para o Fluxo de Caixa do protótipo
+      const lancamentos = [
+        { perfil: "PJ - RafaFit", tipo: "entrada", descricao: "Vendas da semana — Conjunto fitness", valor: 1850.00 },
+        { perfil: "PJ - RafaFit", tipo: "saida", descricao: "Reposição de peças e embalagens", valor: 620.00 },
+        { perfil: "PJ - Escritório de Advocacia", tipo: "entrada", descricao: "Honorários iniciais (exemplo)", valor: 2400.00 },
+        { perfil: "PJ - Escritório de Advocacia", tipo: "saida", descricao: "Despesas operacionais do escritório", valor: 450.00 },
+        { perfil: "PF", tipo: "saida", descricao: "Retirada / despesas pessoais", valor: 900.00 }
+      ];
 
-  <div id="toast"></div>
+      let perfilAtivo = "todos";
+      const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+      function renderFluxo() {
+        const filtrados = perfilAtivo === "todos"
+          ? lancamentos
+          : lancamentos.filter((item) => item.perfil === perfilAtivo);
 
-  <script src="./admin.js"></script>
+        const entradas = filtrados.filter((i) => i.tipo === "entrada").reduce((s, i) => s + i.valor, 0);
+        const saidas = filtrados.filter((i) => i.tipo === "saida").reduce((s, i) => s + i.valor, 0);
 
+        document.getElementById("fc-entradas").textContent = fmt(entradas);
+        document.getElementById("fc-saidas").textContent = fmt(saidas);
+        document.getElementById("fc-saldo").textContent = fmt(entradas - saidas);
+
+        const tbody = document.getElementById("tbody-fluxo");
+        tbody.innerHTML = filtrados.map((item) => `
+          <tr>
+            <td>${item.perfil}</td>
+            <td>${item.descricao}</td>
+            <td class="${item.tipo}">${item.tipo === "entrada" ? "Entrada" : "Saída"}</td>
+            <td class="${item.tipo}">${fmt(item.valor)}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.querySelectorAll("#filtros-fluxo button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          perfilAtivo = btn.dataset.perfil;
+          document.querySelectorAll("#filtros-fluxo button").forEach((b) => b.classList.toggle("ativo", b === btn));
+          renderFluxo();
+        });
+      });
+
+      document.getElementById("form-fluxo")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const perfil = document.getElementById("fc-perfil").value;
+        const tipo = document.getElementById("fc-tipo").value;
+        const descricao = document.getElementById("fc-descricao").value.trim();
+        const valor = parseFloat(document.getElementById("fc-valor").value);
+        if (!descricao || isNaN(valor) || valor <= 0) return;
+
+        lancamentos.unshift({ perfil, tipo, descricao, valor });
+        e.target.reset();
+        document.getElementById("fc-perfil").value = perfil;
+        renderFluxo();
+      });
+
+      renderFluxo();
+    })();
+  </script>
 </body>
 
 </html>
