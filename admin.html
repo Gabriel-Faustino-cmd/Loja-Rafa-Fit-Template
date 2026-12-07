@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – RA Modas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body>
+
+  <!-- TELA DE LOGIN 
+<div id="login-screen">
+  <div style="text-align:center">
+    <img src="./assets/ra-sistema-logo.jpeg" alt="RA Sistemas" style="width:150px;max-width:70vw;margin-bottom:14px;border-radius:8px;display:inline-block">
+    <h1>RA Modas Admin</h1>
+    <p style="margin-top:6px">Acesso restrito</p>
+  </div>
+  <div class="login-box">
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" id="email-input" placeholder="seuemail@exemplo.com" autofocus>
+    </div>
+    <div class="form-group">
+      <label>Senha de acesso</label>
+      <input type="password" id="senha-input" placeholder="••••••••">
+    </div>
+    <span id="login-error">E-mail ou senha inválidos.</span>
+    <button class="btn btn-primary" onclick="fazerLogin()">
+      <i class="fa-solid fa-right-to-bracket"></i> Entrar
+    </button>
+  </div>
+</div>
+-->
+
+  <div id="app">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="fa-solid fa-bag-shopping"></i> RA Modas Admin</div>
+      <div class="topbar-right">
+        <span style="font-size:.8rem;color:var(--muted)" id="topbar-count"></span>
+        <button class="logout-btn" onclick="fazerLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Sair</button>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <div class="sidebar">
+        <button class="side-btn active" onclick="mudarTab('produtos',this)"><i class="fa-solid fa-box"></i>
+          Produtos</button>
+        <button class="side-btn" onclick="mudarTab('categorias',this)"><i class="fa-solid fa-tags"></i>
+          Categorias</button>
+        <button class="side-btn" onclick="mudarTab('cupons',this)"><i class="fa-solid fa-ticket"></i> Cupons</button>
+        <button class="side-btn" onclick="mudarTab('pdv',this)"><i class="fa-solid fa-cash-register"></i> PDV</button>
+        <button class="side-btn" onclick="mudarTab('relatorio',this)"><i class="fa-solid fa-chart-column"></i>
+          Relatório</button>
+        <button class="side-btn" onclick="mudarTab('config',this)"><i class="fa-solid fa-gear"></i>
+          Configurações</button>
+      </div>
+
+      <div class="content">
+        <div id="tab-produtos" class="tab-panel active">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="num" id="stat-total">–</div>
+              <div class="lbl">Total de produtos</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="stat-ativos">–</div>
+              <div class="lbl">Ativos</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="stat-destaque">–</div>
+              <div class="lbl">Destaques</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="stat-cats">–</div>
+              <div class="lbl">Categorias</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="busca-input" placeholder="🔍 Buscar produto..." oninput="filtrar()">
+            <select id="filtro-cat" onchange="filtrar()">
+              <option value="">Todas categorias</option>
+            </select>
+            <select id="filtro-status" onchange="filtrar()">
+              <option value="">Todos status</option>
+              <option value="ativo">Ativos</option>
+              <option value="inativo">Inativos</option>
+              <option value="destaque">Destaques</option>
+            </select>
+            <button class="btn btn-primary" onclick="abrirModalCriar()"><i class="fa-solid fa-plus"></i> Novo
+              Produto</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Imagem</th>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-corpo">
+                <tr>
+                  <td colspan="7">
+                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-categorias" class="tab-panel">
+          <div class="toolbar">
+            <button class="btn btn-primary" onclick="abrirModalCategoria()"><i class="fa-solid fa-plus"></i> Nova
+              Categoria</button>
+          </div>
+          <div class="cat-grid" id="cat-grid">
+            <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
+          </div>
+        </div>
+
+        <div id="tab-cupons" class="tab-panel">
+          <div class="toolbar">
+            <button class="btn btn-primary" onclick="abrirModalCupom()"><i class="fa-solid fa-plus"></i> Novo
+              Cupom</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Tipo</th>
+                  <th>Valor</th>
+                  <th>Pedido mínimo</th>
+                  <th>Validade</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="cupons-tabela-corpo">
+                <tr>
+                  <td colspan="7">
+                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-pdv" class="tab-panel">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="num" id="pdv-stat-qtd">–</div>
+              <div class="lbl">Vendas hoje</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="pdv-stat-total">–</div>
+              <div class="lbl">Total vendido hoje</div>
+            </div>
+          </div>
+          <div class="pdv-layout">
+            <div class="pdv-products">
+              <input type="text" id="pdv-busca" placeholder="🔍 Buscar produto" oninput="renderPdvGrid()">
+              <div class="pdv-grid" id="pdv-grid"></div>
+            </div>
+            <div class="pdv-cart">
+              <h3><i class="fa-solid fa-cart-shopping"></i> Venda atual</h3>
+              <div id="pdv-cart-items">
+                <div class="pdv-cart-empty">Carrinho vazio. Clique em um produto para adicionar.</div>
+              </div>
+              <div class="pdv-cupom-row">
+                <input type="text" id="pdv-cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
+                <button class="btn btn-ghost btn-sm" onclick="pdvAplicarCupom()">Aplicar</button>
+              </div>
+              <div class="form-group">
+                <label>Desconto manual (R$)</label>
+                <input type="number" id="pdv-desconto-manual" min="0" step="0.01" placeholder="0.00"
+                  oninput="renderPdvCart()">
+              </div>
+              <div class="form-group">
+                <label>Forma de pagamento</label>
+                <select id="pdv-pagamento">
+                  <option value="dinheiro">Dinheiro</option>
+                  <option value="pix">Pix</option>
+                  <option value="debito">Cartão de débito</option>
+                  <option value="credito">Cartão de crédito</option>
+                </select>
+              </div>
+              <label class="toggle-row"><input type="checkbox" id="pdv-pagamento-dividir"
+                  onchange="pdvTogglePagamentoDividido()"> Dividir em 2 formas de pagamento</label>
+              <div id="pdv-pagamento2-area" style="display:none;flex-direction:column;gap:12px">
+                <div class="form-group">
+                  <label>2ª forma de pagamento</label>
+                  <select id="pdv-pagamento2">
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="pix">Pix</option>
+                    <option value="debito">Cartão de débito</option>
+                    <option value="credito" selected>Cartão de crédito</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Valor pago na 2ª forma (R$)</label>
+                  <input type="number" id="pdv-valor-pagamento2" min="0" step="0.01" placeholder="0.00"
+                    oninput="renderPdvCart()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Cliente (opcional)</label>
+                <input type="text" id="pdv-cliente" placeholder="Nome do cliente">
+              </div>
+              <div class="pdv-totals-row"><span>Subtotal</span><span id="pdv-subtotal">R$ 0,00</span></div>
+              <div class="pdv-totals-row"><span>Desconto</span><span id="pdv-desconto-total">R$ 0,00</span></div>
+              <div class="pdv-totals-row total"><span>Total</span><span id="pdv-total">R$ 0,00</span></div>
+              <div id="pdv-split-resumo" style="display:none;flex-direction:column;gap:4px"></div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="pdvFinalizarVenda()"><i
+                  class="fa-solid fa-check"></i> Finalizar Venda</button>
+              <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="pdvLimparCarrinho()"><i
+                  class="fa-solid fa-eraser"></i> Limpar carrinho</button>
+            </div>
+          </div>
+          <div class="pdv-history">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Vendas de hoje</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Horário</th>
+                    <th>Cliente</th>
+                    <th>Itens</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="pdv-vendas-tabela">
+                  <tr>
+                    <td colspan="6">
+                      <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-relatorio" class="tab-panel">
+          <div class="toolbar">
+            <input type="month" id="relatorio-mes" onchange="carregarRelatorio()">
+          </div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="num" id="relatorio-stat-qtd">–</div>
+              <div class="lbl">Vendas no mês</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="relatorio-stat-total">–</div>
+              <div class="lbl">Faturamento no mês</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="relatorio-stat-ticket">–</div>
+              <div class="lbl">Ticket médio</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Hora</th>
+                  <th>Cliente</th>
+                  <th>Itens</th>
+                  <th>Pagamento</th>
+                  <th>Total</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="relatorio-tabela">
+                <tr>
+                  <td colspan="7">
+                    <div class="loader"><i class="fa-solid fa-spinner"></i> Carregando...</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-config" class="tab-panel">
+          <div class="form-grid" style="max-width:640px">
+            <div class="form-group full">
+              <label>Nome da loja</label>
+              <input type="text" id="config-nome-loja" placeholder="Ex: RA Modas">
+            </div>
+            <div class="form-group full">
+              <label>WhatsApp para receber pedidos <small style="color:var(--muted)">(DDI + DDD + número, só números,
+                  ex: 5581999999999)</small></label>
+              <input type="text" id="config-whatsapp" placeholder="5581999999999">
+            </div>
+            <div class="form-group full">
+              <label>Dias disponíveis para retirada</label>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <label class="toggle-row"><input type="checkbox" id="config-dia-0"> Dom</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-1"> Seg</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-2"> Ter</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-3"> Qua</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-4"> Qui</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-5"> Sex</label>
+                <label class="toggle-row"><input type="checkbox" id="config-dia-6"> Sáb</label>
+              </div>
+            </div>
+            <div class="form-group"><label>Horário inicial da retirada</label><input type="time"
+                id="config-hora-inicio"></div>
+            <div class="form-group"><label>Horário final da retirada</label><input type="time" id="config-hora-fim">
+            </div>
+            <div class="form-group"><label>Intervalo entre horários (minutos)</label><input type="number"
+                id="config-intervalo" min="15" step="15" placeholder="60"></div>
+
+            <div class="form-group full">
+              <label>Banner do topo do site</label>
+              <div class="img-tabs">
+                <button type="button" id="config-tab-banner-url" class="btn btn-primary btn-sm"
+                  onclick="alternarAbaImagemBanner('url')">
+                  <i class="fa-solid fa-link"></i> Colar URL
+                </button>
+                <button type="button" id="config-tab-banner-upload" class="btn btn-ghost btn-sm"
+                  onclick="alternarAbaImagemBanner('upload')">
+                  <i class="fa-solid fa-camera"></i> Upload / Câmera
+                </button>
+              </div>
+              <div id="config-banner-url-area">
+                <input type="text" id="config-banner-imagem" placeholder="https://... ou ./assets/banner.jpg">
+              </div>
+              <div id="config-banner-upload-area" style="display:none">
+                <input type="file" id="config-banner-imagem-file" accept="image/*" style="display:none">
+                <div class="upload-btn-area" onclick="document.getElementById('config-banner-imagem-file').click()">
+                  <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.4rem;margin-bottom:6px;display:block"></i>
+                  Clique para selecionar uma imagem<br>
+                  <span style="font-size:.78rem">ou tirar foto pela câmera do celular</span>
+                </div>
+                <div class="upload-preview" id="config-banner-upload-preview">
+                  <img id="config-banner-upload-preview-img" src="" alt="preview">
+                  <p id="config-banner-upload-filename"></p>
+                </div>
+              </div>
+              <div style="margin-top:10px">
+                <p style="font-size:.75rem;color:var(--muted);margin-bottom:6px">Banner atual:</p>
+                <img id="config-banner-preview-atual" src="" alt="banner atual"
+                  style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:none">
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Cores do site</label>
+              <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:4px">
+                <div class="form-group">
+                  <label style="font-size:.75rem">Cor primária <small style="color:var(--muted)">(botões e
+                      destaques)</small></label>
+                  <input type="color" id="config-cor-primaria" value="#D6336C">
+                </div>
+                <div class="form-group">
+                  <label style="font-size:.75rem">Cor secundária <small style="color:var(--muted)">(fundos
+                      escuros)</small></label>
+                  <input type="color" id="config-cor-secundaria" value="#4A154B">
+                </div>
+                <div class="form-group">
+                  <label style="font-size:.75rem">Cor de destaque <small style="color:var(--muted)">(categoria
+                      ativa)</small></label>
+                  <input type="color" id="config-cor-destaque" value="#FF8FB3">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer" style="justify-content:flex-start;margin-top:20px">
+            <button class="btn btn-primary" onclick="salvarConfiguracoes()"><i class="fa-solid fa-floppy-disk"></i>
+              Salvar Configurações</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRODUTO -->
+  <div class="modal-overlay" id="modal-produto">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharModal('modal-produto')">&times;</button>
+      <h2 id="modal-titulo"><i class="fa-solid fa-box"></i> Produto</h2>
+      <div class="form-grid">
+        <input type="hidden" id="form-id">
+        <div class="form-group full"><label>Nome do produto *</label><input type="text" id="form-nome"
+            placeholder="Ex: Blusa Crepe"></div>
+        <div class="form-group"><label>Categoria *</label><select id="form-categoria">
+            <option value="">Selecione...</option>
+          </select></div>
+        <div class="form-group"><label>Preço (R$) *</label><input type="number" id="form-preco" placeholder="0.00"
+            step="0.01" min="0"></div>
+
+        <!-- CAMPO DE IMAGEM COM UPLOAD -->
+        <div class="form-group full">
+          <label>Imagem do produto</label>
+          <div class="img-tabs">
+            <button type="button" id="tab-url" class="btn btn-primary btn-sm" onclick="alternarAbaImagem('url')">
+              <i class="fa-solid fa-link"></i> Colar URL
+            </button>
+            <button type="button" id="tab-upload" class="btn btn-ghost btn-sm" onclick="alternarAbaImagem('upload')">
+              <i class="fa-solid fa-camera"></i> Upload / Câmera
+            </button>
+          </div>
+          <div id="img-url-area">
+            <input type="text" id="form-imagem" placeholder="https://... ou ./assets/produto.jpg">
+          </div>
+          <div id="img-upload-area" style="display:none">
+            <input type="file" id="form-imagem-file" accept="image/*" style="display:none">
+            <div class="upload-btn-area" onclick="document.getElementById('form-imagem-file').click()">
+              <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.4rem;margin-bottom:6px;display:block"></i>
+              Clique para selecionar uma imagem<br>
+              <span style="font-size:.78rem">ou tirar foto pela câmera do celular</span>
+            </div>
+            <div class="upload-preview" id="upload-preview">
+              <img id="upload-preview-img" src="" alt="preview">
+              <p id="upload-filename"></p>
+            </div>
+            <div class="progress-bar" id="upload-progress-bar">
+              <div class="progress-fill" id="upload-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full"><label>Descrição</label><textarea id="form-descricao"
+            placeholder="Descrição, tamanhos disponíveis, cor..."></textarea></div>
+        <div class="form-group full" style="flex-direction:row;gap:20px;align-items:center">
+          <label class="toggle-row"><input type="checkbox" id="form-ativo" checked> Produto ativo (visível na
+            loja)</label>
+          <label class="toggle-row"><input type="checkbox" id="form-destaque"> Destaque</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fecharModal('modal-produto')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarProduto()"><i class="fa-solid fa-floppy-disk"></i>
+          Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CATEGORIA -->
+  <div class="modal-overlay" id="modal-categoria">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharModal('modal-categoria')">&times;</button>
+      <h2><i class="fa-solid fa-tag"></i> Categoria</h2>
+      <div class="form-grid">
+        <input type="hidden" id="cat-id-original">
+        <div class="form-group full"><label>Nome da categoria *</label><input type="text" id="cat-nome"
+            placeholder="Ex: Blusas"></div>
+        <div class="form-group full"><label>Ícone Font Awesome <small style="color:var(--muted)">(ex:
+              fa-shirt)</small></label><input type="text" id="cat-icone" placeholder="fa-tag"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fecharModal('modal-categoria')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarCategoria()"><i class="fa-solid fa-floppy-disk"></i>
+          Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CUPOM -->
+  <div class="modal-overlay" id="modal-cupom">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharModal('modal-cupom')">&times;</button>
+      <h2 id="cupom-modal-titulo"><i class="fa-solid fa-ticket"></i> Cupom</h2>
+      <div class="form-grid">
+        <input type="hidden" id="cupom-doc-id">
+        <div class="form-group full"><label>Código do cupom *</label><input type="text" id="cupom-codigo"
+            placeholder="Ex: DESCONTO10" style="text-transform:uppercase"></div>
+        <div class="form-group">
+          <label>Tipo de desconto *</label>
+          <select id="cupom-tipo">
+            <option value="percentual">Percentual (%)</option>
+            <option value="fixo">Valor fixo (R$)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Valor *</label><input type="number" id="cupom-valor" placeholder="0.00"
+            step="0.01" min="0"></div>
+        <div class="form-group"><label>Pedido mínimo (R$)</label><input type="number" id="cupom-valor-minimo"
+            placeholder="0.00" step="0.01" min="0"></div>
+        <div class="form-group"><label>Validade (opcional)</label><input type="date" id="cupom-validade"></div>
+        <div class="form-group full" style="flex-direction:row;gap:20px;align-items:center">
+          <label class="toggle-row"><input type="checkbox" id="cupom-ativo" checked> Cupom ativo</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fecharModal('modal-cupom')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarCupom()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharModal('confirm-modal')">&times;</button>
+      <h2><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> Confirmar exclusão</h2>
+      <p id="confirm-msg">Tem certeza que deseja excluir este item?</p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fecharModal('confirm-modal')">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok-btn"><i class="fa-solid fa-trash"></i> Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script src="./admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RA Modas — Vitrine Editorial</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Faixa superior discreta -->
+    <div class="announcement-bar">
+        <span>Nova Coleção Disponível • Entrega rápida e retirada agendada na loja</span>
+    </div>
+
+    <!-- Cabeçalho editorial -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo" aria-label="Página inicial RA Modas">
+                <img src="assets/ra-sistema-logo.jpeg" alt="Logo RA Modas" class="logo-img">
+                <h1>RA Modas</h1>
+            </a>
+
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Buscar peças, modelos ou categorias..." class="search-input"
+                    aria-label="Buscar produto" />
+            </div>
+
+            <button type="button" class="cart-icon" aria-label="Abrir sacola de compras">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-label">Sacola</span>
+                <span class="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Destaque Editorial (Hero) -->
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-tag">Coleção Essencial</span>
+                <h2>Elegância leve para o dia a dia</h2>
+                <p>Peças selecionadas com modelagem impecável, tecidos confortáveis e acabamento atemporal.</p>
+                <div class="hero-actions">
+                    <a href="#vitrine" class="btn-editorial-primary">Explorar vitrine</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="assets/Calça-Feminina-Pantalona.png" alt="Look destaque Coleção Essencial RA Modas">
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra de Categorias -->
+    <section class="categories-container" id="vitrine">
+        <div class="categories-inner">
+            <div class="section-heading">
+                <h3>Catálogo</h3>
+                <span class="section-subtitle">Selecione uma categoria para filtrar</span>
+            </div>
+
+            <nav class="categories-bar" id="categories-bar" aria-label="Categorias de produtos">
+                <button class="category-btn active" data-category="all">
+                    <i class="fa-solid fa-border-all"></i> Todos
+                </button>
+                <button class="category-btn" data-category="blusas">
+                    <i class="fa-solid fa-shirt"></i> Blusas
+                </button>
+                <button class="category-btn" data-category="calcas">
+                    <i class="fa-solid fa-tag"></i> Calças
+                </button>
+                <button class="category-btn" data-category="shorts">
+                    <i class="fa-solid fa-tag"></i> Shorts
+                </button>
+                <button class="category-btn" data-category="conjuntos">
+                    <i class="fa-solid fa-gem"></i> Conjuntos
+                </button>
+                <button class="category-btn" data-category="calcados">
+                    <i class="fa-solid fa-shoe-prints"></i> Calçados
+                </button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Vitrine de Produtos -->
+    <main class="products">
+        <div class="products-container">
+            <!-- Cards estáticos para visualização do front-end (serão substituídos pelo script.js) -->
+            <article class="product-card" data-id="1">
+                <div class="product-media">
+                    <img class="product-img" src="assets/blusa-feminina.jpeg" alt="Blusa Feminina Verde">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Blusas</span>
+                    <h3 class="product-name">Blusa Feminina Minimal</h3>
+                    <p class="product-description">Caimento leve e toque macio, ideal para composições casuais e de
+                        trabalho.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 89,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="2">
+                <div class="product-media">
+                    <img class="product-img" src="assets/blusa-feminina2.jpeg" alt="Blusa Feminina Manga Longa">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Blusas</span>
+                    <h3 class="product-name">Blusa Manga Fluida</h3>
+                    <p class="product-description">Modelagem delicada com acabamento refinado e tecido respirável.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 119,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="3">
+                <div class="product-media">
+                    <img class="product-img" src="assets/calça-feminina.jpeg" alt="Calça Feminina Alfaiataria">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Calças</span>
+                    <h3 class="product-name">Calça Alfaiataria Reta</h3>
+                    <p class="product-description">Cintura alta estruturada com corte reto clássico e versátil.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 179,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="4">
+                <div class="product-media">
+                    <img class="product-img" src="assets/Calça-Feminina-Pantalona.png" alt="Calça Feminina Pantalona">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Calças</span>
+                    <h3 class="product-name">Calça Pantalona Fluida</h3>
+                    <p class="product-description">Movimento elegante e cintura marcada para produções sofisticadas.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 189,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="5">
+                <div class="product-media">
+                    <img class="product-img" src="assets/Conjunto.jpeg" alt="Conjunto Acessórios">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Conjuntos</span>
+                    <h3 class="product-name">Conjunto Coração</h3>
+                    <p class="product-description">Detalhes delicados para complementar o visual com leveza.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 74,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="6">
+                <div class="product-media">
+                    <img class="product-img" src="assets/Short jeans.jpeg" alt="Short Jeans Feminino">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Shorts</span>
+                    <h3 class="product-name">Short Jeans Cintura Alta</h3>
+                    <p class="product-description">Lavagem clássica com barra moderna e excelente vestibilidade.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 109,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="7">
+                <div class="product-media">
+                    <img class="product-img" src="assets/short-feminino.webp" alt="Short Feminino Alfaiataria">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Shorts</span>
+                    <h3 class="product-name">Short Alfaiataria Confort</h3>
+                    <p class="product-description">Corte solto e tecido fresco, perfeito para dias mais quentes.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 99,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="8">
+                <div class="product-media">
+                    <img class="product-img" src="assets/Tênis.webp" alt="Tênis Casual Branco">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Calçados</span>
+                    <h3 class="product-name">Tênis Casual Clean</h3>
+                    <p class="product-description">Design minimalista com solado confortável para uso prolongado.</p>
+                    <div class="product-footer">
+                        <p class="product-price">R$ 219,90</p>
+                        <button class="product-button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Overlay do Carrinho -->
+    <div class="cart-overlay"></div>
+
+    <!-- Gaveta Lateral do Carrinho -->
+    <aside class="cart-sidebar" aria-label="Sacola de compras">
+        <div class="cart-header">
+            <h3>Minha Sacola</h3>
+            <button type="button" class="close-cart-btn" aria-label="Fechar sacola">&times;</button>
+        </div>
+
+        <div class="cart-body"></div>
+
+        <div class="cart-footer">
+            <div class="options-toggle">
+                <button type="button" class="delivery-btn active" data-option="delivery">
+                    <i class="fa-solid fa-truck-fast"></i> Entrega
+                </button>
+                <button type="button" class="delivery-btn" data-option="pickup">
+                    <i class="fa-solid fa-store"></i> Retirada
+                </button>
+            </div>
+
+            <!-- Formulário de Entrega -->
+            <div id="delivery-form-container">
+                <div class="form-group">
+                    <label for="delivery-name">Nome completo</label>
+                    <input type="text" id="delivery-name" placeholder="Nome e sobrenome" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="delivery-phone">WhatsApp</label>
+                        <input type="tel" id="delivery-phone" placeholder="(XX) XXXXX-XXXX" maxlength="15" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delivery-cep">CEP</label>
+                        <input type="text" id="delivery-cep" placeholder="00000-000" maxlength="9" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="delivery-address">Endereço de entrega</label>
+                    <textarea id="delivery-address" placeholder="Rua, número, complemento e bairro" required></textarea>
+                </div>
+
+                <div class="delivery-fee-notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>A taxa de entrega será calculada de acordo com a sua região.</span>
+                </div>
+
+                <div class="payment-options-container">
+                    <h4>Forma de Pagamento</h4>
+
+                    <div class="payment-grid">
+                        <label class="payment-option selected">
+                            <input type="radio" name="payment" value="PIX" checked> PIX
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Cartão de Crédito"> Crédito
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Cartão de Débito"> Débito
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Dinheiro"> Dinheiro
+                        </label>
+                    </div>
+
+                    <div id="troco-container" style="display: none;">
+                        <div class="form-group">
+                            <label for="troco-para">Precisa de troco para quanto?</label>
+                            <input type="number" id="troco-para" placeholder="Ex: 50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de Retirada -->
+            <div id="pickup-form-container" style="display: none;">
+                <div class="form-group">
+                    <label for="pickup-name">Nome para Retirada</label>
+                    <input type="text" id="pickup-name" placeholder="Digite nome e sobrenome" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Agende a Data e Hora</label>
+                    <div class="date-time-row">
+                        <input type="date" id="pickup-date" required>
+                        <select id="pickup-time" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cupom -->
+            <div class="coupon-container">
+                <input type="text" id="coupon-input" placeholder="Cupom de desconto">
+                <button type="button" id="apply-coupon-btn">Aplicar</button>
+            </div>
+            <p id="coupon-feedback" class="coupon-feedback"></p>
+
+            <!-- Resumo de Valores -->
+            <div class="cart-summary">
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-line discount-line" style="display: none;">
+                    <span>Desconto</span>
+                    <span id="cart-discount">- R$ 0,00</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="cart-total">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="finish-order-btn-container">
+            <button type="button" id="finish-order-btn" class="finish-order-btn" disabled>
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </aside>
+
+    <!-- Barra Mobile Fixa -->
+    <div class="view-cart-banner">
+        <p>Total: <span id="banner-total">R$ 0,00</span></p>
+        <button type="button" class="view-cart-banner-btn">Ver Sacola</button>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>2026 - RA Modas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase (descomentar quando for conectar ao banco de dados para deploy) -->
+    <!--
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
