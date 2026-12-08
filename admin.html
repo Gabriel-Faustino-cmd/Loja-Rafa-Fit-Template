@@ -4,580 +4,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#6b1d6b" />
-  <title>Painel Unificado — Protótipo</title>
+  <title>CRM Unificado — Gestão Integrada</title>
+
+  <!-- Favicon e PWA -->
   <link rel="icon" href="./assets/favicon-logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/favicon-logo.png" />
+  <link rel="manifest" href="./admin-manifest.json" />
+
+  <!-- Ícones Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    :root {
-      --primaria: #6b1d6b;
-      --on-primaria: #ffffff;
-      --secundaria: #18a0b8;
-      --bg: #fafafa;
-      --card: #ffffff;
-      --surface: #f5f3f5;
-      --texto: #1c1917;
-      --suave: #78716c;
-      --borda: #eae7e4;
-      --ok: #15803d;
-      --erro: #b42318;
-      --aviso: #b45309;
-      --raio: 12px;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--texto);
-      line-height: 1.5;
-      letter-spacing: -0.01em;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    /* Login comentado para uso no protótipo; descomentar na finalização */
-    /*
-    #login-screen {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: var(--bg);
-    }
-    */
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      height: 60px;
-      padding: 0 20px;
-      background: var(--card);
-      border-bottom: 1px solid var(--borda);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .topbar-esq {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .btn-menu {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--borda);
-      background: var(--card);
-      color: var(--texto);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .btn-menu:hover {
-      border-color: var(--primaria);
-      color: var(--primaria);
-    }
-
-    .marca {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: .95rem;
-      color: var(--primaria);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .marca img {
-      height: 30px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: .84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background .15s, border-color .15s, color .15s;
-    }
-
-    .btn-primario {
-      background: var(--primaria);
-      color: var(--on-primaria);
-    }
-
-    .btn-primario:hover {
-      background: color-mix(in srgb, var(--primaria) 88%, #000);
-    }
-
-    .btn-sec {
-      background: var(--card);
-      color: var(--texto);
-      border: 1px solid var(--borda);
-    }
-
-    .btn-sec:hover,
-    .btn-sec.ativo {
-      border-color: var(--primaria);
-      color: var(--primaria);
-      background: color-mix(in srgb, var(--primaria) 7%, #fff);
-    }
-
-    .shell {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      min-height: calc(100vh - 60px);
-    }
-
-    .sidebar {
-      background: var(--card);
-      border-right: 1px solid var(--borda);
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .grupo-menu {
-      border: 1px solid var(--borda);
-      border-radius: var(--raio);
-      background: var(--bg);
-      overflow: hidden;
-    }
-
-    .grupo-menu summary {
-      list-style: none;
-      padding: 10px 12px;
-      font-size: .76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--suave);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    .grupo-menu summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .grupo-lista {
-      padding: 4px 8px 8px;
-      display: grid;
-      gap: 3px;
-    }
-
-    .nav-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--suave);
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: .88rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .nav-btn:hover {
-      background: var(--card);
-      color: var(--texto);
-    }
-
-    .nav-btn.ativo {
-      background: color-mix(in srgb, var(--primaria) 10%, #fff);
-      color: var(--primaria);
-      font-weight: 600;
-    }
-
-    .main {
-      padding: 28px;
-      min-width: 0;
-    }
-
-    .cab {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .cab h1 {
-      font-size: 1.4rem;
-      font-weight: 600;
-    }
-
-    .cab p {
-      font-size: .86rem;
-      color: var(--suave);
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: var(--raio);
-      padding: 18px;
-    }
-
-    .kpi span {
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--suave);
-    }
-
-    .kpi strong {
-      display: block;
-      font-size: 1.45rem;
-      margin-top: 6px;
-    }
-
-    .painel {
-      background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: var(--raio);
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .sub-filtros {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .form-fluxo {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .form-fluxo input,
-    .form-fluxo select {
-      padding: 9px 12px;
-      border: 1px solid var(--borda);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--texto);
-    }
-
-    .tabela-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--borda);
-      border-radius: var(--raio);
-      background: var(--card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .88rem;
-    }
-
-    th,
-    td {
-      padding: 11px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--borda);
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--surface);
-      font-size: .73rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--suave);
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .entrada {
-      color: var(--ok);
-      font-weight: 600;
-    }
-
-    .saida {
-      color: var(--erro);
-      font-weight: 600;
-    }
-
-    .backdrop {
-      display: none;
-    }
-
-    @media (max-width: 900px) {
-      .shell {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        position: fixed;
-        top: 60px;
-        left: 0;
-        bottom: 0;
-        width: min(280px, 84vw);
-        z-index: 40;
-        transform: translateX(-100%);
-        transition: transform .2s ease;
-        overflow-y: auto;
-      }
-
-      body.menu-aberto .sidebar {
-        transform: translateX(0);
-      }
-
-      body.menu-aberto .backdrop {
-        display: block;
-        position: fixed;
-        inset: 60px 0 0 0;
-        background: rgba(28, 25, 23, .35);
-        z-index: 35;
-      }
-
-      .main {
-        padding: 18px 14px;
-      }
-    }
-  </style>
+  <!-- Folha de Estilos Externa -->
+  <link rel="stylesheet" href="./admin-style.css" />
 </head>
 
 <body>
-  <!-- Bloco de login mantido comentado para apresentação do protótipo -->
+  <!-- =================================================================
+       TELA DE LOGIN (Comentada para apresentação do protótipo)
+       Descomentar na etapa final de deploy
+  ================================================================== -->
   <!--
-  <section id="login-screen">
-    <form id="login-form">
-      <img src="./assets/favicon-logo.png" alt="Logo" width="48" height="48">
-      <h2>Acesso Restrito</h2>
-      <input type="email" id="email-input" placeholder="E-mail" required>
-      <input type="password" id="senha-input" placeholder="Senha" required>
-      <button type="submit" class="btn btn-primario">Entrar</button>
-    </form>
+  <section id="login-screen" class="login-overlay" aria-label="Tela de Autenticação">
+    <div class="login-card">
+      <div class="login-header">
+        <img src="./assets/favicon-logo.png" alt="Logotipo" class="login-logo" />
+        <h2>Acesso Restrito</h2>
+        <p>Painel Executivo Integrado</p>
+      </div>
+      <div id="login-error" class="login-error-msg" role="alert"></div>
+      <form id="form-login" class="login-form">
+        <div class="form-group">
+          <label for="email-input">E-mail</label>
+          <input type="email" id="email-input" name="email" required autocomplete="username" placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="form-group">
+          <label for="senha-input">Senha de acesso</label>
+          <input type="password" id="senha-input" name="senha" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primario">Acessar Painel</button>
+      </form>
+    </div>
   </section>
   -->
 
+  <!-- =================================================================
+       APLICAÇÃO PRINCIPAL (CRM DUPLO: LOJA + ADVOCACIA + FINANCEIRO)
+  ================================================================== -->
   <div id="app">
+    <!-- BARRA SUPERIOR -->
     <header class="topbar">
       <div class="topbar-esq">
-        <button type="button" class="btn-menu" id="btn-menu-sanduiche" aria-label="Abrir ou recolher menu">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="btn-menu" id="btn-menu-sanduiche" aria-label="Abrir ou recolher menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <div class="marca">
-          <img src="./assets/rafafit-logo.png" alt="Logo principal" onerror="this.style.display='none'">
-          <span>Painel Unificado (Protótipo)</span>
+          <img src="./assets/rafafit-logo.png" alt="Logotipo Principal" />
+          <span>CRM Unificado</span>
         </div>
       </div>
+
       <div class="topbar-dir">
         <button type="button" class="btn btn-sec" id="btn-sair-proto">
-          <i class="fa-solid fa-eye"></i> Modo Protótipo
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+          <span>Sair</span>
         </button>
       </div>
     </header>
 
     <div class="shell">
-      <aside class="sidebar" id="sidebar">
+      <!-- MENU LATERAL RECOLHÍVEL -->
+      <aside class="sidebar" id="sidebar" aria-label="Navegação Principal">
+        <!-- GRUPO 1: LOJA -->
         <details class="grupo-menu" open>
-          <summary><span><i class="fa-solid fa-bag-shopping"></i> Loja</span><i class="fa-solid fa-chevron-down"></i>
+          <summary>
+            <span><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Loja</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           </summary>
           <div class="grupo-lista">
-            <button type="button" class="nav-btn ativo" data-tab="loja-dashboard"><i class="fa-solid fa-chart-line"></i>
-              Dashboard Loja</button>
-            <button type="button" class="nav-btn" data-tab="loja-pdv"><i class="fa-solid fa-cash-register"></i> PDV /
-              Vendas</button>
-            <button type="button" class="nav-btn" data-tab="loja-produtos"><i class="fa-solid fa-box"></i> Produtos
-              &amp; Estoque</button>
-            <button type="button" class="nav-btn" data-tab="loja-pedidos"><i class="fa-solid fa-receipt"></i> Pedidos
-              &amp; Cupons</button>
+            <button type="button" class="nav-btn ativo" data-tab="loja-dashboard">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Dashboard Loja
+            </button>
+            <button type="button" class="nav-btn" data-tab="loja-pdv">
+              <i class="fa-solid fa-cash-register" aria-hidden="true"></i> PDV / Vendas
+            </button>
+            <button type="button" class="nav-btn" data-tab="loja-produtos">
+              <i class="fa-solid fa-box" aria-hidden="true"></i> Produtos &amp; Estoque
+            </button>
+            <button type="button" class="nav-btn" data-tab="loja-categorias">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i> Categorias
+            </button>
+            <button type="button" class="nav-btn" data-tab="loja-pedidos">
+              <i class="fa-solid fa-receipt" aria-hidden="true"></i> Pedidos &amp; Cupons
+            </button>
+            <button type="button" class="nav-btn" data-tab="loja-config">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i> Configurações da Loja
+            </button>
           </div>
         </details>
 
+        <!-- GRUPO 2: ADVOCACIA -->
         <details class="grupo-menu" open>
-          <summary><span><i class="fa-solid fa-scale-balanced"></i> Advocacia</span><i
-              class="fa-solid fa-chevron-down"></i></summary>
+          <summary>
+            <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Advocacia</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </summary>
           <div class="grupo-lista">
-            <button type="button" class="nav-btn" data-tab="jur-agendamentos"><i class="fa-solid fa-calendar-days"></i>
-              Agendamentos</button>
-            <button type="button" class="nav-btn" data-tab="jur-artigos"><i class="fa-solid fa-feather-pointed"></i>
-              Artigos e Conteúdo</button>
-            <button type="button" class="nav-btn" data-tab="jur-config"><i class="fa-solid fa-sliders"></i> Parâmetros
-              do Escritório</button>
+            <button type="button" class="nav-btn" data-tab="jur-dashboard">
+              <i class="fa-solid fa-chart-column" aria-hidden="true"></i> Painel de Atendimentos
+            </button>
+            <button type="button" class="nav-btn" data-tab="jur-agendamentos">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Agendamentos
+            </button>
+            <button type="button" class="nav-btn" data-tab="jur-artigos">
+              <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Artigos e Publicações
+            </button>
+            <button type="button" class="nav-btn" data-tab="jur-config">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i> Configurações do Escritório
+            </button>
           </div>
         </details>
 
+        <!-- GRUPO 3: FINANCEIRO (PF / PJ) -->
         <details class="grupo-menu" open>
-          <summary><span><i class="fa-solid fa-wallet"></i> Financeiro</span><i class="fa-solid fa-chevron-down"></i>
+          <summary>
+            <span><i class="fa-solid fa-wallet" aria-hidden="true"></i> Financeiro</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           </summary>
           <div class="grupo-lista">
-            <button type="button" class="nav-btn" data-tab="fluxo-caixa"><i class="fa-solid fa-money-bill-transfer"></i>
-              Fluxo de Caixa (PF / PJ)</button>
+            <button type="button" class="nav-btn" data-tab="fluxo-caixa">
+              <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i> Fluxo de Caixa (PF / PJ)
+            </button>
           </div>
         </details>
       </aside>
 
       <div class="backdrop" id="backdrop"></div>
 
+      <!-- ÁREA DE CONTEÚDO -->
       <main class="main">
-        <!-- LOJA: DASHBOARD -->
+
+        <!-- =========================================================
+             MÓDULO 1: LOJA
+        ========================================================== -->
+
+        <!-- 1.1 DASHBOARD DA LOJA -->
         <section id="tab-loja-dashboard" class="tab-view">
           <div class="cab">
             <div>
               <h1>Dashboard da Loja</h1>
-              <p>Visão geral de vendas, pedidos e catálogo da operação de moda fitness.</p>
+              <p>Visão consolidada de faturamento, pedidos e desempenho do catálogo.</p>
             </div>
           </div>
+
           <div class="kpis">
-            <div class="kpi"><span>Faturamento (Mês)</span><strong>R$ 14.820,00</strong></div>
-            <div class="kpi"><span>Pedidos Ativos</span><strong>18</strong></div>
-            <div class="kpi"><span>Produtos Ativos</span><strong>42</strong></div>
-            <div class="kpi"><span>Ticket Médio</span><strong>R$ 247,00</strong></div>
+            <div class="kpi">
+              <span>Faturamento (Mês)</span>
+              <strong id="loja-kpi-faturamento">R$ 0,00</strong>
+            </div>
+            <div class="kpi">
+              <span>Pedidos Ativos</span>
+              <strong id="loja-kpi-pedidos">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Produtos no Catálogo</span>
+              <strong id="loja-kpi-produtos">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Ticket Médio</span>
+              <strong id="loja-kpi-ticket">R$ 0,00</strong>
+            </div>
           </div>
+
           <div class="painel">
-            <p>Módulo da loja estruturado para receber os dados e regras do sistema de vendas.</p>
+            <h3>Resumo da Operação Comercial</h3>
+            <p>Acompanhe os pedidos recentes, produtos mais vendidos e alertas de reposição.</p>
           </div>
         </section>
 
-        <!-- LOJA: PDV -->
+        <!-- 1.2 PDV / VENDAS -->
+        <!-- 1.2 PDV / VENDAS -->
         <section id="tab-loja-pdv" class="tab-view" hidden>
           <div class="cab">
             <div>
               <h1>PDV — Ponto de Venda</h1>
-              <p>Registro rápido de vendas presenciais e integração com o caixa.</p>
+              <p>Registro rápido de vendas presenciais e integração direta com o caixa PJ.</p>
             </div>
           </div>
+
           <div class="painel">
-            <p>Área reservada para seleção de peças, variações e formas de pagamento no protótipo.</p>
+            <div class="form-fluxo">
+              <input type="text" id="pdv-busca-produto" placeholder="Buscar peça por nome ou código..." />
+              <select id="pdv-forma-pagamento" aria-label="Forma de pagamento">
+                <option value="PIX">PIX</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+              <input type="text" id="pdv-cliente-nome" placeholder="Cliente (opcional)" />
+              <button type="button" class="btn btn-primario" id="btn-pdv-finalizar">
+                <i class="fa-solid fa-check" aria-hidden="true"></i> Registrar Venda
+              </button>
+            </div>
+
+            <div id="pdv-lista-produtos"></div>
+
+            <!-- Nova área: vendas registradas no PDV -->
+            <div class="tabela-wrap" style="margin-top: 18px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Pagamento / Tipo</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pdv-vendas"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <!-- LOJA: PRODUTOS -->
+        <!-- 1.3 PRODUTOS & ESTOQUE -->
         <section id="tab-loja-produtos" class="tab-view" hidden>
           <div class="cab">
             <div>
               <h1>Produtos &amp; Estoque</h1>
-              <p>Catálogo de peças, variações (tamanho/cor) e controle de saldo.</p>
+              <p>Gerenciamento de peças, tamanhos, preços e disponibilidade.</p>
             </div>
+            <button type="button" class="btn btn-primario" id="btn-novo-produto">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Novo Produto
+            </button>
           </div>
+
           <div class="painel">
-            <p>Área reservada para gestão de produtos, categorias e estoque da loja.</p>
+            <div class="form-fluxo">
+              <input type="search" id="filtro-produto-busca" placeholder="Filtrar produtos..." />
+              <select id="filtro-produto-categoria" aria-label="Filtrar por categoria">
+                <option value="">Todas as categorias</option>
+              </select>
+              <select id="filtro-produto-status" aria-label="Filtrar por status">
+                <option value="">Todos os status</option>
+                <option value="ativo">Ativos</option>
+                <option value="inativo">Inativos</option>
+              </select>
+            </div>
+
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-loja-produtos"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <!-- LOJA: PEDIDOS -->
+        <!-- 1.4 CATEGORIAS DA LOJA -->
+        <section id="tab-loja-categorias" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Categorias da Loja</h1>
+              <p>Organização das coleções e linhas de produtos do catálogo.</p>
+            </div>
+            <button type="button" class="btn btn-primario" id="btn-nova-categoria">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Nova Categoria
+            </button>
+          </div>
+
+          <div class="painel">
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Identificador (Slug)</th>
+                    <th>Produtos</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-loja-categorias"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.5 PEDIDOS & CUPONS -->
         <section id="tab-loja-pedidos" class="tab-view" hidden>
           <div class="cab">
             <div>
               <h1>Pedidos &amp; Cupons</h1>
-              <p>Acompanhamento de pedidos da loja e promoções ativas.</p>
+              <p>Acompanhamento de pedidos online e gestão de cupons promocionais.</p>
             </div>
+            <button type="button" class="btn btn-primario" id="btn-novo-cupom">
+              <i class="fa-solid fa-ticket" aria-hidden="true"></i> Novo Cupom
+            </button>
           </div>
+
           <div class="painel">
-            <p>Área reservada para status de pedidos, entregas/retiradas e cupons.</p>
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Entrega / Retirada</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-loja-pedidos"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <!-- ADVOCACIA: AGENDAMENTOS -->
+        <!-- 1.6 CONFIGURAÇÕES DA LOJA -->
+        <section id="tab-loja-config" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Configurações da Loja</h1>
+              <p>Identidade visual, canais de atendimento e regras de retirada.</p>
+            </div>
+          </div>
+
+          <div class="painel">
+            <form id="form-loja-config" class="form-fluxo">
+              <input type="text" id="cfg-loja-nome" placeholder="Nome da Loja" />
+              <input type="tel" id="cfg-loja-whatsapp" placeholder="WhatsApp da Loja (DDD + número)" />
+              <input type="time" id="cfg-loja-hora-ini" value="08:00" aria-label="Horário inicial" />
+              <input type="time" id="cfg-loja-hora-fim" value="18:00" aria-label="Horário final" />
+              <button type="submit" class="btn btn-primario">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar Configurações
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MÓDULO 2: ESCRITÓRIO DE ADVOCACIA
+        ========================================================== -->
+
+        <!-- 2.1 DASHBOARD JURÍDICO -->
+        <section id="tab-jur-dashboard" class="tab-view" hidden>
+          <div class="cab">
+            <div>
+              <h1>Painel de Atendimentos</h1>
+              <p>Indicadores de consultas realizadas e volume semanal/mensal do escritório.</p>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <span>Realizados na Semana</span>
+              <strong id="jur-kpi-semana">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Realizados no Mês</span>
+              <strong id="jur-kpi-mes">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Total Concluídos</span>
+              <strong id="jur-kpi-total">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Pendentes de Triagem</span>
+              <strong id="jur-kpi-pendentes">0</strong>
+            </div>
+          </div>
+
+          <div class="painel">
+            <p>Os dados institucionais e históricos completos do escritório serão integrados na etapa de finalização.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2.2 AGENDAMENTOS -->
         <section id="tab-jur-agendamentos" class="tab-view" hidden>
           <div class="cab">
             <div>
               <h1>Agendamentos Jurídicos</h1>
-              <p>Consultas, triagens e bloqueios de agenda do escritório.</p>
+              <p>Gestão de horários, triagens e confirmações de atendimento.</p>
             </div>
+            <button type="button" class="btn btn-primario" id="btn-novo-agendamento">
+              <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Novo Agendamento
+            </button>
           </div>
-          <div class="kpis">
-            <div class="kpi"><span>Atendimentos Hoje</span><strong>3</strong></div>
-            <div class="kpi"><span>Pendentes de Triagem</span><strong>5</strong></div>
-            <div class="kpi"><span>Confirmados</span><strong>9</strong></div>
-          </div>
+
           <div class="painel">
-            <p>Os dados e regras específicas do escritório serão preenchidos na etapa final do projeto.</p>
+            <div class="form-fluxo">
+              <input type="search" id="busca-agendamento" placeholder="Buscar cliente, telefone ou e-mail..." />
+              <select id="filtro-status-agendamento" aria-label="Filtrar por status">
+                <option value="">Todos os status</option>
+                <option value="pendente">Pendente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="concluido">Concluído</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+              <input type="date" id="filtro-data-agendamento" aria-label="Filtrar por data" />
+            </div>
+
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data e Horário</th>
+                    <th>Cliente</th>
+                    <th>Área / Assunto</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-agendamentos"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <!-- ADVOCACIA: ARTIGOS -->
+        <!-- 2.3 ARTIGOS E PUBLICAÇÕES -->
         <section id="tab-jur-artigos" class="tab-view" hidden>
           <div class="cab">
             <div>
               <h1>Artigos e Publicações</h1>
-              <p>Conteúdos informativos e rascunhos do portal jurídico.</p>
+              <p>Conteúdos informativos e publicações do portal jurídico.</p>
             </div>
+            <button type="button" class="btn btn-primario" id="btn-novo-artigo">
+              <i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Novo Artigo
+            </button>
           </div>
+
           <div class="painel">
-            <p>Área reservada para gerenciamento de artigos e publicações do escritório.</p>
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Categoria</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-artigos"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <!-- ADVOCACIA: CONFIGURAÇÕES -->
+        <!-- 2.4 CONFIGURAÇÕES DO ESCRITÓRIO -->
         <section id="tab-jur-config" class="tab-view" hidden>
           <div class="cab">
             <div>
-              <h1>Parâmetros do Escritório</h1>
-              <p>Dados institucionais e serviços a serem adicionados na finalização.</p>
+              <h1>Configurações do Escritório</h1>
+              <p>Espaço reservado para dados institucionais, registro profissional e áreas de atuação.</p>
             </div>
           </div>
+
           <div class="painel">
-            <p>Campos do escritório reservados para inserção posterior sem alterar o restante do protótipo.</p>
+            <form id="form-jur-config" class="form-fluxo">
+              <input type="text" id="cfg-jur-nome" placeholder="Nome do Escritório (a preencher)" />
+              <input type="text" id="cfg-jur-responsavel" placeholder="Profissional Responsável (a preencher)" />
+              <input type="text" id="cfg-jur-registro" placeholder="Registro Profissional (a preencher)" />
+              <input type="tel" id="cfg-jur-whatsapp" placeholder="WhatsApp do Escritório (a preencher)" />
+              <button type="submit" class="btn btn-primario">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar Dados
+              </button>
+            </form>
           </div>
         </section>
 
-        <!-- FLUXO DE CAIXA (PF E PJ: RAFAFIT / ESCRITÓRIO DE ADVOCACIA) -->
+        <!-- =========================================================
+             MÓDULO 3: FINANCEIRO — FLUXO DE CAIXA (PF E PJ)
+        ========================================================== -->
         <section id="tab-fluxo-caixa" class="tab-view" hidden>
           <div class="cab">
             <div>
-              <h1>Fluxo de Caixa</h1>
-              <p>Controle separado por Pessoa Física (PF) e Pessoa Jurídica (RafaFit e Escritório de Advocacia).</p>
+              <h1>Fluxo de Caixa (PF e PJ)</h1>
+              <p>Controle financeiro separado entre Pessoa Física (PF) e Pessoa Jurídica (RafaFit e Escritório de
+                Advocacia).</p>
             </div>
           </div>
 
-          <div class="sub-filtros" id="filtros-fluxo">
+          <!-- FILTROS POR PERFIL -->
+          <div class="sub-filtros" id="filtros-fluxo" role="group" aria-label="Filtrar fluxo de caixa por perfil">
             <button type="button" class="btn btn-sec ativo" data-perfil="todos">Todos</button>
             <button type="button" class="btn btn-sec" data-perfil="PF">PF (Pessoa Física)</button>
             <button type="button" class="btn btn-sec" data-perfil="PJ - RafaFit">PJ — RafaFit</button>
@@ -585,26 +506,42 @@
               Advocacia</button>
           </div>
 
+          <!-- RESUMO FINANCEIRO -->
           <div class="kpis">
-            <div class="kpi"><span>Entradas</span><strong class="entrada" id="fc-entradas">R$ 0,00</strong></div>
-            <div class="kpi"><span>Saídas</span><strong class="saida" id="fc-saidas">R$ 0,00</strong></div>
-            <div class="kpi"><span>Saldo Líquido</span><strong id="fc-saldo">R$ 0,00</strong></div>
+            <div class="kpi">
+              <span>Entradas</span>
+              <strong class="entrada" id="fc-entradas">R$ 0,00</strong>
+            </div>
+            <div class="kpi">
+              <span>Saídas</span>
+              <strong class="saida" id="fc-saidas">R$ 0,00</strong>
+            </div>
+            <div class="kpi">
+              <span>Saldo Líquido</span>
+              <strong id="fc-saldo">R$ 0,00</strong>
+            </div>
           </div>
 
+          <!-- LANÇAMENTO E EXTRATO -->
           <div class="painel">
             <form class="form-fluxo" id="form-fluxo">
-              <select id="fc-perfil" aria-label="Perfil do lançamento">
+              <select id="fc-perfil" aria-label="Perfil financeiro">
                 <option value="PF">PF (Pessoa Física)</option>
                 <option value="PJ - RafaFit">PJ — RafaFit</option>
                 <option value="PJ - Escritório de Advocacia">PJ — Escritório de Advocacia</option>
               </select>
-              <select id="fc-tipo" aria-label="Tipo de movimento">
+
+              <select id="fc-tipo" aria-label="Tipo de movimentação">
                 <option value="entrada">Entrada</option>
                 <option value="saida">Saída</option>
               </select>
-              <input type="text" id="fc-descricao" placeholder="Descrição (ex.: Venda conjunto / Honorário)" required />
+
+              <input type="text" id="fc-descricao" placeholder="Descrição do lançamento" required />
               <input type="number" id="fc-valor" step="0.01" min="0.01" placeholder="Valor (R$)" required />
-              <button type="submit" class="btn btn-primario"><i class="fa-solid fa-plus"></i> Lançar</button>
+
+              <button type="submit" class="btn btn-primario">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Lançar
+              </button>
             </form>
 
             <div class="tabela-wrap">
@@ -615,6 +552,7 @@
                     <th>Descrição</th>
                     <th>Tipo</th>
                     <th>Valor</th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-fluxo"></tbody>
@@ -622,100 +560,16 @@
             </div>
           </div>
         </section>
+
       </main>
     </div>
   </div>
 
-  <script>
-    (function () {
-      const btnMenu = document.getElementById("btn-menu-sanduiche");
-      const backdrop = document.getElementById("backdrop");
-      const navBtns = document.querySelectorAll(".nav-btn[data-tab]");
-      const tabViews = document.querySelectorAll(".tab-view");
+  <!-- NOTIFICAÇÕES TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-      btnMenu?.addEventListener("click", () => {
-        document.body.classList.toggle("menu-aberto");
-      });
-
-      backdrop?.addEventListener("click", () => {
-        document.body.classList.remove("menu-aberto");
-      });
-
-      navBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const alvo = "tab-" + btn.dataset.tab;
-          navBtns.forEach((b) => b.classList.toggle("ativo", b === btn));
-          tabViews.forEach((sec) => {
-            sec.hidden = sec.id !== alvo;
-          });
-          document.body.classList.remove("menu-aberto");
-        });
-      });
-
-      document.getElementById("btn-sair-proto")?.addEventListener("click", () => {
-        alert("Protótipo em execução sem login. Reative a autenticação na etapa final.");
-      });
-
-      // Dados iniciais de exemplo para o Fluxo de Caixa do protótipo
-      const lancamentos = [
-        { perfil: "PJ - RafaFit", tipo: "entrada", descricao: "Vendas da semana — Conjunto fitness", valor: 1850.00 },
-        { perfil: "PJ - RafaFit", tipo: "saida", descricao: "Reposição de peças e embalagens", valor: 620.00 },
-        { perfil: "PJ - Escritório de Advocacia", tipo: "entrada", descricao: "Honorários iniciais (exemplo)", valor: 2400.00 },
-        { perfil: "PJ - Escritório de Advocacia", tipo: "saida", descricao: "Despesas operacionais do escritório", valor: 450.00 },
-        { perfil: "PF", tipo: "saida", descricao: "Retirada / despesas pessoais", valor: 900.00 }
-      ];
-
-      let perfilAtivo = "todos";
-      const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
-      function renderFluxo() {
-        const filtrados = perfilAtivo === "todos"
-          ? lancamentos
-          : lancamentos.filter((item) => item.perfil === perfilAtivo);
-
-        const entradas = filtrados.filter((i) => i.tipo === "entrada").reduce((s, i) => s + i.valor, 0);
-        const saidas = filtrados.filter((i) => i.tipo === "saida").reduce((s, i) => s + i.valor, 0);
-
-        document.getElementById("fc-entradas").textContent = fmt(entradas);
-        document.getElementById("fc-saidas").textContent = fmt(saidas);
-        document.getElementById("fc-saldo").textContent = fmt(entradas - saidas);
-
-        const tbody = document.getElementById("tbody-fluxo");
-        tbody.innerHTML = filtrados.map((item) => `
-          <tr>
-            <td>${item.perfil}</td>
-            <td>${item.descricao}</td>
-            <td class="${item.tipo}">${item.tipo === "entrada" ? "Entrada" : "Saída"}</td>
-            <td class="${item.tipo}">${fmt(item.valor)}</td>
-          </tr>
-        `).join("");
-      }
-
-      document.querySelectorAll("#filtros-fluxo button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          perfilAtivo = btn.dataset.perfil;
-          document.querySelectorAll("#filtros-fluxo button").forEach((b) => b.classList.toggle("ativo", b === btn));
-          renderFluxo();
-        });
-      });
-
-      document.getElementById("form-fluxo")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const perfil = document.getElementById("fc-perfil").value;
-        const tipo = document.getElementById("fc-tipo").value;
-        const descricao = document.getElementById("fc-descricao").value.trim();
-        const valor = parseFloat(document.getElementById("fc-valor").value);
-        if (!descricao || isNaN(valor) || valor <= 0) return;
-
-        lancamentos.unshift({ perfil, tipo, descricao, valor });
-        e.target.reset();
-        document.getElementById("fc-perfil").value = perfil;
-        renderFluxo();
-      });
-
-      renderFluxo();
-    })();
-  </script>
+  <!-- SCRIPT EXTERNO UNIFICADO -->
+  <script src="./admin-app.js"></script>
 </body>
 
 </html>
