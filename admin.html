@@ -21,6 +21,12 @@
 </head>
 
 <body>
+
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-anel">
+      <img src="./assets/favicon-logo.png" alt="" class="preloader-logo" />
+    </div>
+  </div>
   <!-- =================================================================
        TELA DE LOGIN (Comentada para apresentação do protótipo)
        Descomentar na etapa final de deploy
@@ -94,7 +100,7 @@
               <i class="fa-solid fa-box" aria-hidden="true"></i> Produtos &amp; Estoque
             </button>
             <button type="button" class="nav-btn" data-tab="loja-categorias">
-              <i class="fa-solid fa-tags" aria-hidden="true"></i> Categorias
+              <i class="fa-solid fa-tags" aria-hidden="true"></i> Coleções e Categorias
             </button>
             <button type="button" class="nav-btn" data-tab="loja-pedidos">
               <i class="fa-solid fa-receipt" aria-hidden="true"></i> Pedidos &amp; Cupons
@@ -271,19 +277,75 @@
           </div>
         </section>
 
-        <!-- 1.4 CATEGORIAS DA LOJA -->
+        <!-- 1.4 COLEÇÕES E CATEGORIAS -->
         <section id="tab-loja-categorias" class="tab-view" hidden>
           <div class="cab">
             <div>
-              <h1>Categorias da Loja</h1>
-              <p>Organização das coleções e linhas de produtos do catálogo.</p>
+              <h1>Coleções e Categorias</h1>
+              <p>Gerencie coleções, vincule produtos e defina categorias para filtros na loja.</p>
             </div>
-            <button type="button" class="btn btn-primario" id="btn-nova-categoria">
-              <i class="fa-solid fa-plus" aria-hidden="true"></i> Nova Categoria
-            </button>
+            <div class="sub-filtros">
+              <button type="button" class="btn btn-primario" id="btn-nova-colecao">
+                <i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Nova Coleção
+              </button>
+              <button type="button" class="btn btn-sec" id="btn-nova-categoria">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Nova Categoria
+              </button>
+            </div>
           </div>
 
+          <!-- Bloco 1: Coleções e vínculo de produtos -->
           <div class="painel">
+            <h3>Coleções</h3>
+            <p>Crie, edite ou remova coleções e associe produtos a cada coleção.</p>
+
+            <form class="form-fluxo" id="form-colecao">
+              <input type="hidden" id="colecao-id-edicao" />
+              <input type="text" id="colecao-nome" placeholder="Nome da coleção (ex.: Cápsula Inverno)" required />
+              <input type="text" id="colecao-slug" placeholder="Slug (ex.: capsula-inverno)" />
+              <button type="submit" class="btn btn-primario" id="btn-salvar-colecao">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar Coleção
+              </button>
+              <button type="button" class="btn btn-sec" id="btn-cancelar-edicao-colecao" hidden>
+                Cancelar
+              </button>
+            </form>
+
+            <div class="form-fluxo" id="form-vincular-colecao">
+              <select id="vincular-colecao-select" aria-label="Selecionar coleção">
+                <option value="">Selecione uma coleção...</option>
+              </select>
+              <select id="vincular-produto-select" aria-label="Selecionar produto">
+                <option value="">Selecione um produto...</option>
+              </select>
+              <select id="vincular-categoria-filtro-select" aria-label="Direcionar para categoria de filtro">
+                <option value="">Categoria de filtro (opcional)...</option>
+              </select>
+              <button type="button" class="btn btn-primario" id="btn-vincular-produto-colecao">
+                <i class="fa-solid fa-link" aria-hidden="true"></i> Adicionar à Coleção
+              </button>
+            </div>
+
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Coleção</th>
+                    <th>Slug</th>
+                    <th>Produtos Vinculados</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-loja-colecoes"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bloco 2: Categorias para filtro no site da loja -->
+          <div class="painel">
+            <h3>Categorias de Filtro da Loja</h3>
+            <p>Categorias usadas nos filtros do catálogo para direcionar os produtos na vitrine.</p>
+
             <div class="tabela-wrap">
               <table>
                 <thead>

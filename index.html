@@ -4,14 +4,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rafafit Moda Fitness</title>
-    <link rel="icon" href="assets/favicon-logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="assets/favicon-logo.png">
+    <title>RafaFit Moda Fitness — Loja Oficial</title>
+
+    <!-- Favicon -->
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="./assets/favicon-logo.png?v=3" type="image/png">
+    <link rel="icon" href="./assets/favicon-logo.png?v=3" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="./assets/favicon-logo.png?v=3">
     <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Ícones -->
@@ -22,207 +26,171 @@
 </head>
 
 <body>
-    <!-- Faixa superior discreta -->
-    <div class="announcement-bar">
-        <span>Nova Coleção Disponível • Entrega rápida e retirada agendada na loja</span>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" aria-label="Carregando loja">
+        <div class="preloader-container">
+            <div class="preloader-ring"></div>
+            <img src="./assets/favicon-logo.png" alt="RafaFit Moda Fitness" class="preloader-logo">
+        </div>
     </div>
 
-    <!-- Cabeçalho editorial -->
+    <!-- Faixa superior -->
+    <div class="announcement-bar">
+        <span>Elegância &amp; Performance • Nova Coleção Disponível • Entrega rápida e retirada na loja</span>
+    </div>
+
+    <!-- Cabeçalho de Grande Loja -->
     <header class="site-header">
         <div class="header-inner">
-            <a href="#" class="logo" aria-label="Página inicial Rafafit Moda Fitness">
-                <img src="assets/rafafit-logo.png" alt="Logo Rafafit Moda Fitness" class="logo-img">
-                <h1>Rafafit Moda Fitness</h1>
+            <a href="#inicio" class="logo" data-tab="inicio" aria-label="Página inicial RafaFit Moda Fitness">
+                <img src="./assets/rafafit-logo.png" alt="Logo RafaFit" class="logo-img">
+                <h1 class="brand-name">RafaFit Moda Fitness</h1>
             </a>
 
-            <div class="search-container">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" placeholder="Buscar peças, modelos ou categorias..." class="search-input"
-                    aria-label="Buscar produto" />
-            </div>
+            <nav class="main-nav" aria-label="Menu principal">
+                <a href="#inicio" class="nav-link active" data-tab="inicio">Início</a>
+                <a href="#colecoes" class="nav-link" data-tab="colecoes">Coleções</a>
+                <a href="#vitrine" class="nav-link" data-tab="catalogo">Catálogo</a>
+                <a href="#destaques" class="nav-link" data-tab="campanhas">Campanhas</a>
+            </nav>
 
-            <button type="button" class="cart-icon" aria-label="Abrir sacola de compras">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span class="cart-label">Sacola</span>
-                <span class="cart-badge">0</span>
-            </button>
+            <div class="header-actions">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Buscar peças ou modelos..." class="search-input"
+                        aria-label="Buscar produto" />
+                </div>
+
+                <button type="button" class="cart-icon" aria-label="Abrir sacola de compras">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-label">Sacola</span>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Destaque Editorial (Hero) -->
-    <section class="hero-section">
+    <!-- Hero Editorial -->
+    <section class="hero-section" id="inicio" data-tabs="inicio">
         <div class="hero-inner">
             <div class="hero-content">
-                <span class="hero-tag">Coleção Essencial</span>
-                <h2>Elegância leve para o dia a dia</h2>
-                <p>Peças selecionadas com modelagem impecável, tecidos confortáveis e acabamento atemporal.</p>
+                <span class="hero-tag">For Women in Motion</span>
+                <h2>Elegância &amp; Performance em cada movimento</h2>
+                <p>Modelagem anatômica, zero transparência e tecidos tecnológicos pensados para acompanhar sua rotina
+                    dentro e fora dos treinos.</p>
                 <div class="hero-actions">
-                    <a href="#vitrine" class="btn-editorial-primary">Explorar vitrine</a>
+                    <a href="#vitrine" class="btn-editorial-primary" data-tab="catalogo">Explorar Catálogo</a>
+                    <a href="#colecoes" class="btn-editorial-outline" data-tab="colecoes">Ver Coleções</a>
                 </div>
             </div>
             <div class="hero-media">
-                <img src="assets/Calça-Feminina-Pantalona.png" alt="Look destaque Coleção Essencial Rafafit Moda Fitness">
+                <img src="./assets/Calça-Feminina-Pantalona.png" alt="Destaque RafaFit Moda Fitness">
             </div>
         </div>
     </section>
 
-    <!-- Barra de Categorias -->
-    <section class="categories-container" id="vitrine">
-        <div class="categories-inner">
+    <!-- Barra de Diferenciais -->
+    <section class="benefits-strip" aria-label="Diferenciais da loja" data-tabs="inicio">
+        <div class="benefits-inner">
+            <div class="benefit-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <div>
+                    <h4>Entrega Ágil</h4>
+                    <p>Receba em casa ou agende a retirada</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <h4>Zero Transparência</h4>
+                    <p>Tecidos de alta compressão e conforto</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-rotate"></i>
+                <div>
+                    <h4>Troca Facilitada</h4>
+                    <p>Atendimento direto pelo WhatsApp</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-credit-card"></i>
+                <div>
+                    <h4>Pagamento Flexível</h4>
+                    <p>PIX, Cartão de Crédito, Débito ou Dinheiro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Coleções (4 espaços gerenciáveis pelo CRM) -->
+    <section class="collections-section" id="colecoes" data-tabs="inicio colecoes">
+        <div class="section-container">
             <div class="section-heading">
-                <h3>Catálogo</h3>
-                <span class="section-subtitle">Selecione uma categoria para filtrar</span>
+                <div>
+                    <span class="section-eyebrow">Linhas Exclusivas</span>
+                    <h3>Nossas Coleções</h3>
+                </div>
+                <button type="button" class="btn-link-clear" id="reset-collection-btn" style="display: none;">
+                    Ver todas as coleções <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="collections-grid" id="collections-grid">
+                <!-- Preenchido dinamicamente pelo script.js (CRM ou 4 espaços padrão) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra de Categorias e Vitrine -->
+    <section class="catalog-section" id="vitrine" data-tabs="inicio catalogo">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">Vitrine Oficial</span>
+                    <h3 id="catalog-title">Catálogo Completo</h3>
+                </div>
+                <span class="section-subtitle" id="catalog-count">Carregando peças...</span>
+            </div>
+
+            <!-- Tag de filtro ativo de coleção -->
+            <div class="active-filter-bar" id="active-filter-bar" style="display: none;">
+                <span>Exibindo peças da coleção: <strong id="active-collection-name"></strong></span>
+                <button type="button" id="clear-collection-filter">&times; Limpar filtro</button>
             </div>
 
             <nav class="categories-bar" id="categories-bar" aria-label="Categorias de produtos">
-                <button class="category-btn active" data-category="all">
-                    <i class="fa-solid fa-border-all"></i> Todos
-                </button>
-                <button class="category-btn" data-category="blusas">
-                    <i class="fa-solid fa-shirt"></i> Blusas
-                </button>
-                <button class="category-btn" data-category="calcas">
-                    <i class="fa-solid fa-tag"></i> Calças
-                </button>
-                <button class="category-btn" data-category="shorts">
-                    <i class="fa-solid fa-tag"></i> Shorts
-                </button>
-                <button class="category-btn" data-category="conjuntos">
-                    <i class="fa-solid fa-gem"></i> Conjuntos
-                </button>
-                <button class="category-btn" data-category="calcados">
-                    <i class="fa-solid fa-shoe-prints"></i> Calçados
-                </button>
+                <!-- Preenchido dinamicamente pelo script.js -->
             </nav>
+
+            <main class="products">
+                <div class="products-container" id="products-container">
+                    <!-- Cards gerados pelo script.js -->
+                </div>
+            </main>
         </div>
     </section>
 
-    <!-- Vitrine de Produtos -->
-    <main class="products">
-        <div class="products-container">
-            <!-- Cards estáticos para visualização do front-end (serão substituídos pelo script.js) -->
-            <article class="product-card" data-id="1">
-                <div class="product-media">
-                    <img class="product-img" src="assets/blusa-feminina.jpeg" alt="Blusa Feminina Verde">
+    <!-- Banners Duplos Editoriais (Espaços para futuras campanhas) -->
+    <section class="promo-banners-section" id="destaques" data-tabs="inicio campanhas">
+        <div class="section-container">
+            <div class="promo-grid">
+                <div class="promo-card promo-card--primary">
+                    <span class="promo-tag">Espaço Campanha 01</span>
+                    <h4>Linha Performance &amp; Corrida</h4>
+                    <p>Espaço reservado para destacar lançamentos, conjuntos esportivos ou ações sazonais.</p>
+                    <a href="#vitrine" class="btn-promo">Explorar peças</a>
                 </div>
-                <div class="product-info">
-                    <span class="product-category">Blusas</span>
-                    <h3 class="product-name">Blusa Feminina Minimal</h3>
-                    <p class="product-description">Caimento leve e toque macio, ideal para composições casuais e de
-                        trabalho.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 89,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
+                <div class="promo-card promo-card--secondary">
+                    <span class="promo-tag">Espaço Campanha 02</span>
+                    <h4>Seleção Especial &amp; Bazar</h4>
+                    <p>Espaço reservado para promoções exclusivas, kits ou destaques gerenciados pelo CRM.</p>
+                    <a href="#vitrine" class="btn-promo">Conferir vitrine</a>
                 </div>
-            </article>
-
-            <article class="product-card" data-id="2">
-                <div class="product-media">
-                    <img class="product-img" src="assets/blusa-feminina2.jpeg" alt="Blusa Feminina Manga Longa">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Blusas</span>
-                    <h3 class="product-name">Blusa Manga Fluida</h3>
-                    <p class="product-description">Modelagem delicada com acabamento refinado e tecido respirável.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 119,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="3">
-                <div class="product-media">
-                    <img class="product-img" src="assets/calça-feminina.jpeg" alt="Calça Feminina Alfaiataria">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Calças</span>
-                    <h3 class="product-name">Calça Alfaiataria Reta</h3>
-                    <p class="product-description">Cintura alta estruturada com corte reto clássico e versátil.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 179,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="4">
-                <div class="product-media">
-                    <img class="product-img" src="assets/Calça-Feminina-Pantalona.png" alt="Calça Feminina Pantalona">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Calças</span>
-                    <h3 class="product-name">Calça Pantalona Fluida</h3>
-                    <p class="product-description">Movimento elegante e cintura marcada para produções sofisticadas.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 189,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="5">
-                <div class="product-media">
-                    <img class="product-img" src="assets/Conjunto.jpeg" alt="Conjunto Acessórios">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Conjuntos</span>
-                    <h3 class="product-name">Conjunto Coração</h3>
-                    <p class="product-description">Detalhes delicados para complementar o visual com leveza.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 74,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="6">
-                <div class="product-media">
-                    <img class="product-img" src="assets/Short jeans.jpeg" alt="Short Jeans Feminino">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Shorts</span>
-                    <h3 class="product-name">Short Jeans Cintura Alta</h3>
-                    <p class="product-description">Lavagem clássica com barra moderna e excelente vestibilidade.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 109,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="7">
-                <div class="product-media">
-                    <img class="product-img" src="assets/short-feminino.webp" alt="Short Feminino Alfaiataria">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Shorts</span>
-                    <h3 class="product-name">Short Alfaiataria Confort</h3>
-                    <p class="product-description">Corte solto e tecido fresco, perfeito para dias mais quentes.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 99,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card" data-id="8">
-                <div class="product-media">
-                    <img class="product-img" src="assets/Tênis.webp" alt="Tênis Casual Branco">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">Calçados</span>
-                    <h3 class="product-name">Tênis Casual Clean</h3>
-                    <p class="product-description">Design minimalista com solado confortável para uso prolongado.</p>
-                    <div class="product-footer">
-                        <p class="product-price">R$ 219,90</p>
-                        <button class="product-button">Adicionar</button>
-                    </div>
-                </div>
-            </article>
+            </div>
         </div>
-    </main>
+    </section>
 
     <!-- Overlay do Carrinho -->
     <div class="cart-overlay"></div>
@@ -282,15 +250,12 @@
                         <label class="payment-option selected">
                             <input type="radio" name="payment" value="PIX" checked> PIX
                         </label>
-
                         <label class="payment-option">
                             <input type="radio" name="payment" value="Cartão de Crédito"> Crédito
                         </label>
-
                         <label class="payment-option">
                             <input type="radio" name="payment" value="Cartão de Débito"> Débito
                         </label>
-
                         <label class="payment-option">
                             <input type="radio" name="payment" value="Dinheiro"> Dinheiro
                         </label>
@@ -318,17 +283,6 @@
                         <input type="date" id="pickup-date" required>
                         <select id="pickup-time" required>
                             <option value="" disabled selected>Selecione</option>
-                            <option value="08:00">08:00</option>
-                            <option value="09:00">09:00</option>
-                            <option value="10:00">10:00</option>
-                            <option value="11:00">11:00</option>
-                            <option value="12:00">12:00</option>
-                            <option value="13:00">13:00</option>
-                            <option value="14:00">14:00</option>
-                            <option value="15:00">15:00</option>
-                            <option value="16:00">16:00</option>
-                            <option value="17:00">17:00</option>
-                            <option value="18:00">18:00</option>
                         </select>
                     </div>
                 </div>
@@ -371,18 +325,37 @@
         <button type="button" class="view-cart-banner-btn">Ver Sacola</button>
     </div>
 
-    <!-- Rodapé -->
+    <!-- Rodapé Estruturado -->
     <footer class="site-footer">
-        <div class="footer-inner">
-            <p>2026 - Rafafit Moda Fitness. Todos os direitos reservados.</p>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="./assets/rafafit-logo.png" alt="RafaFit Moda Fitness" class="footer-logo">
+                <p class="footer-desc">Moda fitness feminina que une tecnologia, conforto e sofisticação para mulheres
+                    em movimento.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navegação</h5>
+                <ul>
+                    <li><a href="#inicio" data-tab="inicio">Início</a></li>
+                    <li><a href="#colecoes" data-tab="colecoes">Coleções</a></li>
+                    <li><a href="#vitrine" data-tab="catalogo">Catálogo</a></li>
+                    <li><a href="#destaques" data-tab="campanhas">Campanhas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Atendimento</h5>
+                <ul>
+                    <li>Pedidos via WhatsApp</li>
+                    <li>Entrega local e retirada agendada</li>
+                    <li>PIX, Cartão e Dinheiro</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footer-copy">2026 - RafaFit Moda Fitness. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Firebase (descomentar quando for conectar ao banco de dados para deploy) -->
-    <!--
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    -->
     <script src="./script.js"></script>
 </body>
 
